@@ -1084,7 +1084,7 @@ tailwind.config = {
       fdraw();
     }
     /* Lemkes Kaminbild als Hintergrund, die Animation sitzt passgenau darin (Zeilen fy bis fy + 960) */
-    const PLATE = { w: 1440, h: 2160, fy: 835 };
+    const PLATE = { w: 1440, h: 2160, fy: 835, ex: 800, et: 500, eb: 600 }; /* Bild ist nach allen Seiten erweitert */
     const plate = new Image(); let plateOk = false;
     plate.onload = () => { plateOk = true; fdraw(); };
     /* Querformat: dasselbe Bild ohne das Waldbild über dem Kamin */
@@ -1135,17 +1135,25 @@ tailwind.config = {
       const WH = plateOk ? PLATE.h : 960;
       /* Kamera während der Tür: ganzer Kamin mit etwas Luft, im Hochformat mit dem Bild darüber */
       const doorBox = !plateOk ? [130, 0, 1270, 960] : portrait ? [130, 180, 1270, 1700] : [130, 770, 1270, 1070];
-      let cam = fitAround(doorBox, asp);
-      /* stufenlose Position in der Fahrt ins Feuer (kleiner 0 = noch Tür) */
-      const zf = fc - (FDOOR + 1);
-      if (zf > 0) {
-        const r = zrect(zf);
-        let t = Math.min(zf / (ZR.length - 1), 1); t = t * t * (3 - 2 * t);
-        const c2 = fitInside([r[0], r[1] + FY, r[2], r[3]], asp);
-        const cx = (cam[0] + cam[2] / 2) + ((c2[0] + c2[2] / 2) - (cam[0] + cam[2] / 2)) * t;
-        const cy = (cam[1] + cam[3] / 2) + ((c2[1] + c2[3] / 2) - (cam[1] + cam[3] / 2)) * t;
-        const W = Math.exp(Math.log(cam[2]) + (Math.log(c2[2]) - Math.log(cam[2])) * t);
-        cam = [cx - W / 2, cy - W / asp / 2, W, W / asp];
+      const camDoor = fitAround(doorBox, asp);
+      /* Innenbereich eines Videobilds (ohne weichen Rand), passend zum Bildschirm */
+      const FM = 64;
+      const inner = r => { const m = r[2] / 1440 * FM, n = r[3] / 960 * FM; return fitInside([r[0] + m, r[1] + FY + n, r[2] - 2 * m, r[3] - 2 * n], asp); };
+      const lerpCam = (A, B, u) => {
+        const cx = (A[0] + A[2] / 2) + ((B[0] + B[2] / 2) - (A[0] + A[2] / 2)) * u;
+        const cy = (A[1] + A[3] / 2) + ((B[1] + B[3] / 2) - (A[1] + A[3] / 2)) * u;
+        const W = Math.exp(Math.log(A[2]) + (Math.log(B[2]) - Math.log(A[2])) * u);
+        return [cx - W / 2, cy - W / asp / 2, W, W / asp];
+      };
+      let cam;
+      if (fc <= FDOOR) {
+        /* Tür: ganzer Kamin; wenn die Tür fast offen ist, gleitet die Kamera ins Videobild */
+        const s0 = FDOOR * (portrait ? 0.6 : 0.5);
+        let u = (fc - s0) / (FDOOR - s0); u = Math.max(0, Math.min(1, u)); u = u * u * (3 - 2 * u);
+        cam = u > 0 ? lerpCam(camDoor, inner(ZR[0]), u) : camDoor;
+      } else {
+        /* Fahrt ins Feuer: Kamera folgt stufenlos dem jeweiligen Videobild, nur echtes Bild sichtbar */
+        cam = inner(zrect(Math.max(0, fc - (FDOOR + 1))));
       }
       const S = w / cam[2];
       fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1155,14 +1163,12 @@ tailwind.config = {
       const door = i0 <= FDOOR ? img : (fget(FDOOR) || img);
       const pl = !portrait && plateQOk ? plateQ : plate;
       const base = plateOk ? pl : door;
-      const bw = base.width, bh = base.height;
-      /* Ränder außerhalb des Bildes: Wand und Sockelleiste seitlich/oben verlängern, unten Bodenfarbe */
-      fctx.drawImage(base, 0, 0, 2, bh, -4000, 0, 4000, WH);
-      fctx.drawImage(base, bw - 2, 0, 2, bh, 1440, 0, 4000, WH);
-      fctx.drawImage(base, 0, 0, bw, 2, -4000, -4000, 9440, 4000);
-      fctx.fillStyle = floorColor(base, plateOk ? 'p' : 'f', base.height - 10);
-      fctx.fillRect(-4000, WH - 1, 9440, 4000);
-      if (plateOk) fctx.drawImage(pl, 0, 0, 1440, PLATE.h);
+      if (plateOk) {
+        /* erweiterte Platte: Wand, Sockelleiste und Boden laufen nahtlos über den Bildrand hinaus */
+        fctx.fillStyle = floorColor(pl, pl === plateQ ? 'q' : 'p', pl.height - 10);
+        fctx.fillRect(-5000, PLATE.h + PLATE.eb - 2, 11440, 5000);
+        fctx.drawImage(pl, -PLATE.ex, -PLATE.et, 1440 + 2 * PLATE.ex, PLATE.h + PLATE.et + PLATE.eb);
+      }
       fctx.drawImage(door, 0, FY, 1440, 960);
       /* weiche Überblendung zum nächsten Bild */
       const nx = al > 0.001 && i1 !== i0 ? fframes[i1] : null;
