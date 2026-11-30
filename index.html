@@ -31,11 +31,14 @@ tailwind.config = {
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Berkshire+Swash&display=swap" rel="stylesheet">
 <style>
   :root { --brand: #F26A1B; --accent: #FFB347; --ink: #F4E9DB; }
   html { scroll-behavior: smooth; scroll-padding-top: 110px; }
   body { font-family: 'Inter', system-ui, sans-serif; color: var(--ink); background: #fff; overflow-x: hidden; }
+
+  /* H1 in der Schrift des Logos */
+  .h1-logo { font-family: 'Berkshire Swash', Georgia, serif; font-weight: 400; letter-spacing: 0; }
 
   /* Scroll-Reveal */
   .reveal { opacity: 0; transform: translateY(26px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
@@ -238,7 +241,7 @@ tailwind.config = {
   "alternateName": "Fliesenlegermeister und Ofenbauer Jörg Lemke",
   "description": "Ofenbau Lemke in Eilenburg baut und plant Kachelöfen, Kaminöfen und Schornsteinanlagen und führt Fliesenarbeiten aus, in Eilenburg, Dessau-Roßlau und Umgebung.",
   "image": "https://ofenbau-lemke.de/bilder/ofenbau/startbild.webp",
-  "logo": "https://ofenbau-lemke.de/bilder/logo/logo.webp",
+  "logo": "https://ofenbau-lemke.de/bilder/logo/logo-neu.webp",
   "telephone": "+49 160 1540370",
   "email": "ofenbau-lemke@t-online.de",
   "address": {
@@ -399,7 +402,7 @@ tailwind.config = {
 <header id="site-header" class="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-coal/85 backdrop-blur-md transition-shadow duration-300">
   <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
     <a href="#top" class="flex items-center gap-3" aria-label="Zur Startseite">
-      <img src="bilder/logo/logo.webp" alt="Logo Ofenbau Lemke: Fliesen, Platten, Mosaik, Naturstein, Kachelöfen, Kamine" width="1536" height="1024" class="h-14 w-auto rounded-md bg-coal3 p-1 sm:h-16">
+      <img src="bilder/logo/logo-neu.webp" alt="Logo Ofenbau und Fliesen Jörg Lemke: Fliesen, Platten, Mosaik, Naturstein, Kachelöfen, Kamine" width="1200" height="832" class="h-14 w-auto rounded-md bg-coal3 p-1 sm:h-16">
     </a>
     <nav class="hidden items-center gap-7 text-[15px] font-medium text-cream/80 lg:flex" aria-label="Hauptmenü">
       <a href="#kachelofen-kaminofen" class="hover:text-brand">Ofenbau</a>
@@ -434,7 +437,7 @@ tailwind.config = {
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-8 sm:px-6 sm:py-12 lg:grid-cols-12 lg:gap-14 lg:py-20">
     <div class="lg:col-span-5">
-      <h1 class="rise text-4xl font-extrabold leading-[1.08] tracking-tight text-cream sm:text-5xl xl:text-[3.5rem]"><span class="flame-text">Kachelofen und Kaminofen</span> vom Ofenbauer in Eilenburg und Dessau-Roßlau</h1>
+      <h1 class="h1-logo rise text-4xl leading-[1.12] text-white sm:text-5xl xl:text-[3.5rem]">Kachelofen und Kaminofen vom Ofenbauer in Eilenburg und Dessau-Roßlau</h1>
       <p class="rise r2 mt-6 max-w-xl text-lg leading-relaxed text-ash">Ich plane und baue Kachelöfen, Kaminöfen und Schornsteinanlagen und gestalte Bäder mit Fliesen. Als Fliesenlegermeister und Ofenbauer berate ich Sie persönlich, auf Wunsch mit 3D-Entwurf.</p>
       <div class="rise r3 mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         <a href="tel:+491601540370" class="btn-fire">Jetzt anrufen: +49 160 / 15 40 370</a>
@@ -461,8 +464,8 @@ tailwind.config = {
       <p class="mt-1 text-sm text-ash">Google-Rezensionen</p>
     </div>
     <div class="reveal d2">
-      <p class="text-4xl font-extrabold text-brand">1986</p>
-      <p class="mt-1 text-sm text-ash">Beginn der Lehre, traditionelles Kachelofenhandwerk</p>
+      <p class="text-4xl font-extrabold text-brand">1982</p>
+      <p class="mt-1 text-sm text-ash">Berufsabschluss als Ofensetzer, traditionelles Kachelofenhandwerk</p>
     </div>
     <div class="reveal d3">
       <p class="text-4xl font-extrabold text-brand">3</p>
@@ -487,6 +490,25 @@ tailwind.config = {
   </div>
 </section>
 
+<!-- 2c. Ofenbau und Fliesen aus einer Hand (Text von Jörg Lemke) -->
+<section id="handwerk" class="sec sec-alt bg-coal2 py-20 sm:py-28">
+  <div class="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-16">
+    <div class="reveal lg:col-span-7">
+      <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl">Ofenbau und Fliesen aus einer Hand</h2>
+      <p class="mt-6 text-lg leading-relaxed text-ash">Seit meinem Berufsabschluss als Ofensetzer im Jahr 1982 und meiner späteren Weiterbildung zum Fliesenlegermeister verbinde ich zwei Handwerksberufe unter einem Dach. Für Sie bedeutet das mehr Planungssicherheit, weniger Abstimmungsaufwand und eine fachgerechte Umsetzung aus einer Hand. So passen Feuerstätte, Fliesen und Naturstein perfekt zusammen.</p>
+      <ul class="mt-8 grid gap-3 text-lg text-cream/90 sm:grid-cols-2">
+          <li class="flex items-start gap-3"><span class="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-brand"></span>Zwei Gewerke. Ein Ansprechpartner.</li>
+          <li class="flex items-start gap-3"><span class="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-brand"></span>Seit 1982 Erfahrung für Ihr Zuhause</li>
+          <li class="flex items-start gap-3"><span class="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-brand"></span>Traditionelles Handwerk trifft ganzheitliche Planung</li>
+          <li class="flex items-start gap-3"><span class="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-brand"></span>Mehr als 40 Jahre Erfahrung in Ofenbau und Fliesenhandwerk</li>
+        </ul>
+    </div>
+    <figure class="reveal d1 mx-auto w-full max-w-sm lg:col-span-5">
+      <img src="bilder/logo/silberner-meisterbrief.webp" alt="Silberner Meisterbrief der Handwerkskammer zu Leipzig für Jörg Lemke, Meister des Fliesen-, Platten- und Mosaiklegerhandwerks" width="1021" height="1446" loading="lazy" class="h-auto w-full rounded-lg shadow-2xl">
+    </figure>
+  </div>
+</section>
+
 <!-- 3. Laufband (Widget) -->
 <section class="marquee overflow-hidden bg-coal py-5 text-white" aria-label="Leistungen im Überblick">
   <div class="marquee-track text-lg font-semibold uppercase tracking-wide">
@@ -507,46 +529,43 @@ tailwind.config = {
 <section id="leistungen" class="sec bg-coal py-20 sm:py-28">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
     <div class="reveal max-w-3xl">
-      <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl">Kachelofen, Kaminofen, Fliesen und Schornstein aus einer Hand</h2>
+      <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl">Das Feuer. Die Keramik.</h2>
       <p class="mt-5 text-lg leading-relaxed text-ash">Ein Ofen ist ein Stück Wohnkultur und soll zu Ihrem Haus passen. Deshalb plane ich jede Anlage und jedes Bad gemeinsam mit Ihnen, bevor gebaut wird. Ich arbeite in Eilenburg und Umgebung sowie in Dessau-Roßlau und Umgebung.</p>
     </div>
 
     <!-- Leistung 1 -->
-    <div id="kachelofen-kaminofen" class="glow-card mt-14 grid items-center gap-10 rounded-3xl border border-white/10 bg-coal3 p-5 sm:p-9 md:grid-cols-2 md:gap-14">
-      <div class="reveal pair-row">
-          <figure class="zoom-wrap overflow-hidden rounded-lg" style="--r:0.666"><img src="bilder/ofenbau/kachelkamin-sitzbank.webp" alt="Kachelkamin mit grüner Kachelverkleidung, Sichtfenster über Eck und gepolsterter Sitzbank" width="933" height="1400" loading="lazy" class="block h-auto w-full"></figure>
-          <figure class="zoom-wrap overflow-hidden rounded-lg" style="--r:0.666"><img src="bilder/fliesen/historischer-kamin.webp" alt="Historischer Kamin mit weißer Marmoreinfassung, schwarzem Feuerraum und brennendem Feuer" width="933" height="1400" loading="lazy" class="block h-auto w-full"></figure>
-        </div>
-      <div class="reveal d1">
-        <h3 class="text-2xl font-bold sm:text-3xl">Kachelofen und Kaminofen nach Ihren Vorstellungen</h3>
-        <p class="mt-4 text-lg leading-relaxed text-ash">Ob Kachelofen, Speicherofen, Kamin oder Kaminofen: Funktion, Heiztechnik, Form und Farbe stimme ich im Gespräch auf Ihren Raum und Ihre Ansprüche ab. Ein Kachelofen speichert die Wärme und gibt sie lange und gleichmäßig ab, ein Kaminofen sorgt schnell für Wärme. Ob Kacheln, Naturstein, Marmor oder Speckstein: Jeder Ofen wird ein Unikat.</p>
+    <div id="kachelofen-kaminofen" class="mt-16 grid items-center gap-10 md:grid-cols-12 md:gap-14 lg:gap-20">
+      <figure class="reveal zoom-wrap overflow-hidden rounded-xl shadow-2xl md:col-span-7"><img src="bilder/ofenbau/der-ofensetzer.webp" alt="Bild Der Ofensetzer: Ofensetzer setzt die Kacheln eines hellen Kachelofens, daneben Familie, Werkzeug und ein Gedicht über das Feuer" width="1800" height="1200" loading="lazy" class="block h-auto w-full"></figure>
+      <div class="reveal d1 md:col-span-5">
+        <h3 class="text-3xl font-bold sm:text-4xl">Feuer. Wärme. Ofenbau Handwerk.</h3>
+        <p class="mt-4 text-lg leading-relaxed text-ash">Ein handgefertigter Ofen ist mehr als eine Wärmequelle. Er ist Mittelpunkt des Wohnraums und Ausdruck echter Handwerkskunst. Mit Erfahrung, Leidenschaft und hochwertigen Materialien entstehen individuelle Kachelöfen und Kamine, die Wärme, Komfort und Wohnqualität vereinen.</p>
         <ul class="mt-6 grid gap-3 text-cream/90 sm:grid-cols-2">
-          <li class="flex items-start gap-3"><span class="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-brand"></span>Kachelofen mit Sitzbank</li>
-          <li class="flex items-start gap-3"><span class="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-brand"></span>Kaminofen mit Glasfront</li>
-          <li class="flex items-start gap-3"><span class="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-brand"></span>Speicherofen und Panoramakamin</li>
-          <li class="flex items-start gap-3"><span class="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-brand"></span>Planung vor dem Bau</li>
+          <li class="flex items-start gap-3"><span class="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-brand"></span>Individuell geplant</li>
+          <li class="flex items-start gap-3"><span class="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-brand"></span>Handwerklich gefertigt</li>
+          <li class="flex items-start gap-3"><span class="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-brand"></span>Auf Ihr Zuhause abgestimmt</li>
+          <li class="flex items-start gap-3"><span class="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-brand"></span>Für Generationen gebaut</li>
         </ul>
       </div>
     </div>
 
     <!-- Leistung 2: Fliesen -->
-    <div id="fliesen" class="glow-card mt-8 grid items-center gap-10 rounded-3xl border border-white/10 bg-coal3 p-5 sm:p-9 md:grid-cols-2 md:gap-14">
-      <div class="reveal order-2 md:order-1">
-        <h3 class="text-2xl font-bold sm:text-3xl">Fliesen, Naturstein und Badgestaltung vom Fliesenlegermeister</h3>
-        <p class="mt-4 text-lg leading-relaxed text-ash">Als Fliesenlegermeister fliese ich Bad, Wand, Boden und Treppen. Ich berate Sie bei der Auswahl der Materialien und gebe Ihnen Hinweise zur Umsetzung. Sie entscheiden, ob Fliesen, Naturstein oder ein anderes Material es werden.</p>
-        <p class="mt-4 text-ash">Auf Wunsch erstelle ich vorab eine 3D-Badplanung mit Fliesen, Möbeln, Wanne und Dusche.</p>
-        <a href="#planung" class="mt-5 inline-flex items-center gap-2 font-semibold text-brand hover:underline">Mehr zur 3D-Planung <span aria-hidden="true">→</span></a>
+    <div id="fliesen" class="mt-24 grid items-center gap-10 md:grid-cols-12 md:gap-14 lg:gap-20">
+      <div class="reveal order-2 md:order-1 md:col-span-5">
+        <h3 class="text-3xl font-bold sm:text-4xl">Keramik. Stein. Fliesenleger Handwerk.</h3>
+        <p class="mt-4 text-lg leading-relaxed text-ash">Hochwertige Fliesen- und Natursteinarbeiten für Bad, Küche und Wohnraum. Präzise geplant, fachgerecht verlegt und auf Ihre Wünsche abgestimmt. Für langlebige Oberflächen mit zeitloser Schönheit.</p>
+        <ul class="mt-6 grid gap-3 text-cream/90 sm:grid-cols-2">
+          <li class="flex items-start gap-3"><span class="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-brand"></span>Fliesenarbeiten im Innen- und Außenbereich</li>
+          <li class="flex items-start gap-3"><span class="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-brand"></span>Naturstein und Feinsteinzeug</li>
+          <li class="flex items-start gap-3"><span class="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-brand"></span>Badsanierung und Wohnraumgestaltung</li>
+          <li class="flex items-start gap-3"><span class="mt-1 h-2.5 w-2.5 shrink-0 rounded-full bg-brand"></span>Sorgfältige Ausführung vom Fachbetrieb</li>
+        </ul>
+        <a href="#planung" class="mt-7 inline-flex items-center gap-2 font-semibold text-brand hover:underline">Mehr zur 3D-Planung <span aria-hidden="true">→</span></a>
       </div>
-      <div class="order-1 md:order-2">
-      <div class="reveal d1 pair-row">
-          <figure class="zoom-wrap overflow-hidden rounded-lg" style="--r:0.750"><img src="bilder/fliesen/bad-1.webp" alt="Bad mit Fliesen in Holzoptik, Waschtisch, Handtuchheizkörper und Dusche" width="1050" height="1400" loading="lazy" class="block h-auto w-full"></figure>
-          <figure class="zoom-wrap overflow-hidden rounded-lg" style="--r:0.666"><img src="bilder/fliesen/fussbodenfliesen-1.webp" alt="Flur mit großformatigen Bodenfliesen in Holzoptik" width="933" height="1400" loading="lazy" class="block h-auto w-full"></figure>
-        </div>
-      </div>
+      <figure class="reveal d1 order-1 zoom-wrap overflow-hidden rounded-xl shadow-2xl md:order-2 md:col-span-7"><img src="bilder/fliesen/der-fliesenleger.webp" alt="Bild Der Fliesenleger: Fliesenleger in einer historischen Werkstatt mit blau-weißen Fliesen und dem Spruch über Meisterkunst und Keramik" width="1800" height="1200" loading="lazy" class="block h-auto w-full"></figure>
     </div>
 
     <!-- Leistung 3: Schornstein -->
-    <div id="schornstein" class="glow-card mt-8 grid items-center gap-10 rounded-3xl border border-white/10 bg-coal3 p-5 sm:p-9 md:grid-cols-2 md:gap-14">
+    <div id="schornstein" class="glow-card mt-24 grid items-center gap-10 rounded-3xl border border-white/10 bg-coal3 p-5 sm:p-9 md:grid-cols-2 md:gap-14">
       <div class="reveal pair-row">
           <figure class="zoom-wrap overflow-hidden rounded-lg" style="--r:0.750"><img src="bilder/ofenbau/schornstein/edelstahlschornstein-1.webp" alt="Edelstahlschornstein an der Hauswand neben einer Terrasse" width="1050" height="1400" loading="lazy" class="block h-auto w-full"></figure>
           <figure class="zoom-wrap overflow-hidden rounded-lg" style="--r:0.750"><img src="bilder/ofenbau/schornstein/kaminofen-aussen.webp" alt="Kaminofen unter einer Holzpergola mit Edelstahlschornstein" width="1050" height="1400" loading="lazy" class="block h-auto w-full"></figure>
@@ -565,15 +584,14 @@ tailwind.config = {
 <section id="planung" class="sec sec-alt bg-coal2 py-20 sm:py-28">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
     <div class="reveal max-w-3xl">
-      <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl">3D-Planung: Ihren Ofen und Ihr Bad vor dem Bau sehen</h2>
-      <p class="mt-5 text-lg leading-relaxed text-ash">Auf Wunsch erstelle ich vor dem Bau einen 3D-Entwurf. So sehen Sie Form, Farbe und Material schon vorher in Ihrem eigenen Raum und können Änderungen mit mir besprechen, bevor gebaut wird.</p>
-      <p class="mt-4 text-ash">Die Planung ist kostenpflichtig und wird bei einem Auftrag als Gutschrift verrechnet.</p>
+      <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl">3D-Planung und Visualisierung</h2>
     </div>
 
     <div class="mt-14">
       <div class="reveal max-w-3xl">
-        <h3 class="text-2xl font-bold sm:text-3xl">3D-Entwürfe für Kachelofen, Kamin und Speicherofen</h3>
-        <p class="mt-4 text-lg leading-relaxed text-ash">Beispiele aus meinen Planungen: vom Kachelofen mit Sitzbank über den Eckkamin bis zum Panoramakamin.</p>
+        <h3 class="text-2xl font-bold sm:text-3xl">Für den Ofenbau</h3>
+        <p class="mt-4 text-lg leading-relaxed text-ash">Jeder Kachelofen, Kamin oder Speicherofen wird individuell geplant. Mit einer detaillierten 3D-Planung werden Form, Materialien, Farben und technische Details bereits vor Baubeginn festgelegt. So entsteht die sichere Grundlage für eine fachgerechte und passgenaue Umsetzung Ihrer neuen Feuerstätte.</p>
+        <p class="mt-4 italic text-ash">Für die Erstellung der 3D-Planung berechne ich ein Planungshonorar, das bei Auftragserteilung vollständig angerechnet wird.</p>
       </div>
       <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <figure class="reveal  zoom-wrap overflow-hidden rounded-lg bg-coal3 shadow-md">
@@ -604,25 +622,16 @@ tailwind.config = {
     </div>
 
     <div class="mt-16">
-      <div class="reveal mx-auto max-w-3xl text-center">
-        <h3 class="text-xl font-bold sm:text-2xl">Planung und Ergebnis beim Bad</h3>
-        <p class="mt-3 text-ash">Links der 3D-Entwurf, rechts das ausgeführte Bad mit den farbigen Fliesen.</p>
-      </div>
-      <div class="mx-auto mt-6 grid max-w-3xl gap-4 sm:grid-cols-2">
-        <figure class="reveal overflow-hidden rounded-lg bg-coal3 shadow-md">
-          <img src="bilder/planung/bad-3d-ansicht.webp" alt="3D-Entwurf eines Bades mit Badewanne, Waschtisch, Heizkörper und bunten Zementfliesen" width="1400" height="776" loading="lazy" class="aspect-[5/4] w-full bg-black object-contain">
-          <figcaption class="px-4 py-3 text-center text-sm font-semibold text-cream/80">3D-Entwurf</figcaption>
-        </figure>
-        <figure class="reveal d1 overflow-hidden rounded-lg bg-coal3 shadow-md">
-          <img src="bilder/fliesen/bad-fliesen-1.webp" alt="Ausgeführtes Bad mit Badewanne, Heizkörper und bunten Zementfliesen am Boden" width="1050" height="1400" loading="lazy" class="aspect-[5/4] w-full bg-black object-contain">
-          <figcaption class="px-4 py-3 text-center text-sm font-semibold text-cream/80">Ausgeführtes Bad</figcaption>
-        </figure>
+      <div class="reveal max-w-3xl">
+        <h3 class="text-2xl font-bold sm:text-3xl">Für Fliesenarbeiten und Badsanierungen</h3>
+        <p class="mt-4 text-lg leading-relaxed text-ash">Auf Wunsch visualisiere ich Ihr neues Bad oder Fliesenprojekt in einer realistischen 3D-Darstellung. Fliesen, Naturstein, Farben, Möbel und Ausstattung werden bereits vor Beginn der Arbeiten detailgetreu dargestellt. So erhalten Sie einen realistischen Eindruck vom späteren Ergebnis und können Materialien und Gestaltung sicher auswählen.</p>
+        <p class="mt-4 italic text-ash">Die 3D-Visualisierung ist eine optionale Planungsleistung. Das Planungshonorar wird bei Auftragserteilung vollständig angerechnet.</p>
       </div>
       <div class="reveal mx-auto mt-12 max-w-3xl">
-        <p class="mb-4 text-center text-ash">Ziehen Sie den Regler: links mein 3D-Entwurf, rechts das fertige Bad aus derselben Blickrichtung.</p>
+        <p class="mb-4 text-center text-ash">Ziehen Sie den Regler: links mein 3D-Entwurf, rechts das fertige Bad.</p>
         <div class="cmp" id="cmp" style="--pos: 50%">
           <img src="bilder/fliesen/vergleich-bad-foto.webp" alt="Fertiges Bad mit Fliesen in Holzoptik, Fenster, Wand-WC und weißem Hocker" width="1200" height="1242" loading="lazy">
-          <div class="cmp-top"><img src="bilder/planung/vergleich-bad-3d.webp" alt="3D-Entwurf desselben Bades aus gleicher Blickrichtung" width="1200" height="1242" loading="lazy"></div>
+          <div class="cmp-top"><img src="bilder/planung/vergleich-bad-3d-neu.webp" alt="3D-Entwurf desselben Bades mit Fliesen in Holzoptik aus ähnlicher Blickrichtung" width="1200" height="1242" loading="lazy"></div>
           <div class="cmp-line"></div>
           <div class="cmp-knob" aria-hidden="true">&#8596;</div>
           <span class="cmp-tag" style="left:14px">3D-Entwurf</span>
@@ -650,37 +659,6 @@ tailwind.config = {
   </div>
 </section>
 
-<!-- 7. Warum wir -->
-<section id="warum" class="sec bg-coal py-20 sm:py-28">
-  <div class="mx-auto max-w-6xl px-4 sm:px-6">
-    <div class="reveal max-w-3xl">
-      <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl">Warum Sie bei mir gut aufgehoben sind</h2>
-    </div>
-    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-      <div class="reveal lift glow-card rounded-2xl border border-white/10 bg-coal3 p-7">
-        <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-brand-soft text-brand"><span class="text-xl font-extrabold">1</span></div>
-        <h3 class="text-lg font-bold">Meisterhandwerk mit Erfahrung seit 1986</h3>
-        <p class="mt-3 text-ash">Ich bin Fliesenlegermeister und arbeite seit 1986 im Kachelofen- und Kaminofenbau. So stimme ich Ofen und Fliesen gut aufeinander ab.</p>
-      </div>
-      <div class="reveal d1 lift rounded-xl border border-white/10 bg-coal3 p-7">
-        <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-brand-soft text-brand"><span class="text-xl font-extrabold">2</span></div>
-        <h3 class="text-lg font-bold">Erst beraten, dann bauen</h3>
-        <p class="mt-3 text-ash">Ich baue jeden Kachelofen erst, wenn Funktion und Design gemeinsam mit Ihnen festgelegt sind.</p>
-      </div>
-      <div class="reveal d2 lift rounded-xl border border-white/10 bg-coal3 p-7">
-        <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-brand-soft text-brand"><span class="text-xl font-extrabold">3</span></div>
-        <h3 class="text-lg font-bold">3D-Entwurf vor dem Start</h3>
-        <p class="mt-3 text-ash">Sie sehen Kamin, Ofen oder Bad schon vorher in Ihrem eigenen Raum. Das schafft Sicherheit bei der Entscheidung.</p>
-      </div>
-      <div class="reveal d3 lift rounded-xl border border-white/10 bg-coal3 p-7">
-        <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-brand-soft text-brand"><span class="text-xl font-extrabold">4</span></div>
-        <h3 class="text-lg font-bold">Sauber und präzise ausgeführt</h3>
-        <p class="mt-3 text-ash">Kunden loben auf Google meine saubere Arbeitsweise, die fachliche Beratung und das präzise Ergebnis.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- 8. Referenzen -->
 <section id="referenzen" class="sec sec-alt bg-coal2 py-20 sm:py-28">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
@@ -688,101 +666,27 @@ tailwind.config = {
       <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl">Ausgeführte Arbeiten, Auszug</h2>
       <p class="mt-4 text-lg text-ash">Kachelöfen, Kaminöfen, Bäder und Schornsteinanlagen aus meiner Praxis.</p>
     </div>
-    <div class="reveal mt-12">
-      <h3 class="text-lg font-bold sm:text-xl">Grüner Kachelofen: vom Setzen der Kacheln bis zum fertigen Ofen</h3>
-      <div class="gal-row mt-4">
+    <div class="reveal mt-14">
+      <h3 class="border-b border-white/10 pb-3 text-2xl font-bold sm:text-3xl">Öfen und Kamine</h3>
+      <div class="gal-row mt-6">
         <figure class="gal-item zoom-wrap relative overflow-hidden rounded-lg" style="--r:0.750"><img src="bilder/ofenbau/kachelofenbau-1.webp" alt="Jörg Lemke richtet die grünen Kacheln des Kachelofens mit der Wasserwaage aus" width="1050" height="1400" loading="lazy" class="block h-auto w-full"><div class="tap-hint" aria-hidden="true"><span class="tap-ring"></span><svg class="tap-hand" viewBox="0 0 24 24"><path d="M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg></div></figure>
         <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.750"><img src="bilder/ofenbau/kachelofenbau-2.webp" alt="Jörg Lemke setzt die Kacheln am Feuerraum des Kachelofens" width="1050" height="1400" loading="lazy" class="block h-auto w-full"></figure>
         <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.750"><img src="bilder/ofenbau/kachelofenbau-3.webp" alt="Grüner Kachelofen im Rohbau unter der Holztreppe" width="1050" height="1400" loading="lazy" class="block h-auto w-full"></figure>
         <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.750"><img src="bilder/ofenbau/kachelofenbau-5.webp" alt="Fertiger grüner Kachelofen mit Sitzbank und Feuer" width="1050" height="1400" loading="lazy" class="block h-auto w-full"></figure>
         <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:1.500"><img src="bilder/ofenbau/kachelofen-treppe.webp" alt="Fertiger grüner Kachelofen mit Sitzbank unter der Holztreppe" width="1600" height="1067" loading="lazy" class="block h-auto w-full"></figure>
-        <span class="gal-fill" aria-hidden="true"></span>
-      </div>
-    </div>
-    <div class="reveal mt-12">
-      <h3 class="text-lg font-bold sm:text-xl">Historischer Marmorkamin: Neuaufbau</h3>
-      <div class="gal-row mt-4">
         <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:1.768"><img src="bilder/fliesen/historischer-kamin-vorher-1.webp" alt="Baustelle beim Neuaufbau des historischen Marmorkamins" width="1400" height="792" loading="lazy" class="block h-auto w-full"></figure>
         <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:1.768"><img src="bilder/fliesen/historischer-kamin-vorher-2.webp" alt="Vorbereitete Wand und Boden vor dem Aufbau des Kamins" width="1400" height="792" loading="lazy" class="block h-auto w-full"></figure>
-        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.666"><img src="bilder/fliesen/historischer-kamin.webp" alt="Fertiger historischer Kamin mit weißer Marmoreinfassung und Feuer" width="933" height="1400" loading="lazy" class="block h-auto w-full"></figure>
+        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.666"><img src="bilder/ofenbau/marmorkamin-neu.webp" alt="Klassischer Kamin mit weißer Marmoreinfassung, verzierter Gusstür und brennendem Feuer" width="933" height="1400" loading="lazy" class="block h-auto w-full"></figure>
         <span class="gal-fill" aria-hidden="true"></span>
       </div>
-    </div>
-    <div class="reveal mt-12">
-      <h3 class="text-lg font-bold sm:text-xl">Bad in Holzoptik</h3>
-      <div class="gal-row mt-4">
-        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.750"><img src="bilder/fliesen/bad-1.webp" alt="Bad mit Fliesen in Holzoptik, Waschtisch und Handtuchheizkörper" width="1050" height="1400" loading="lazy" class="block h-auto w-full"></figure>
-        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.750"><img src="bilder/fliesen/bad-2.webp" alt="Bad mit Fenster, Wand-WC, Hocker und Bodenfliesen in Holzoptik" width="1050" height="1400" loading="lazy" class="block h-auto w-full"></figure>
-        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.750"><img src="bilder/fliesen/bad-3.webp" alt="Handtuchheizkörper vor Wandfliesen in Holzoptik" width="1050" height="1400" loading="lazy" class="block h-auto w-full"></figure>
-        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.750"><img src="bilder/fliesen/bad-4.webp" alt="Dusche mit Glaswand und Regenbrause" width="1050" height="1400" loading="lazy" class="block h-auto w-full"></figure>
-        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.750"><img src="bilder/fliesen/bad-5.webp" alt="Bodengleiche Dusche mit Glaswand und Fliesen in Holzoptik" width="1050" height="1400" loading="lazy" class="block h-auto w-full"></figure>
-        <span class="gal-fill" aria-hidden="true"></span>
-      </div>
-    </div>
-
-    <div id="gal-more" class="gal-more" aria-hidden="true">
-      <div class="gal-more-inner">
-    <div class="reveal mt-12">
-      <h3 class="text-lg font-bold sm:text-xl">Kaminofen mit Speckstein</h3>
-      <div class="gal-row mt-4">
+      <div id="gal-more-1" class="gal-more" aria-hidden="true">
+        <div class="gal-more-inner">
+          <div class="gal-row pt-3 sm:pt-4">
         <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:1.778"><img src="bilder/ofenbau/speckstein-kaminofen.webp" alt="Speckstein-Kaminofen in einem Wohnzimmer mit orangefarbener Wand" width="1600" height="900" loading="lazy" class="block h-auto w-full"></figure>
         <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:1.777"><img src="bilder/ofenbau/speckstein-kaminofen-2.webp" alt="Speckstein-Kaminofen neben einem Ledersessel" width="1400" height="788" loading="lazy" class="block h-auto w-full"></figure>
-        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.562"><img src="bilder/ofenbau/speckstein-kaminofen-3.webp" alt="Speckstein-Kaminofen mit Glasplatte am Boden" width="787" height="1400" loading="lazy" class="block h-auto w-full"></figure>
         <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:1.777"><img src="bilder/ofenbau/speckstein-kaminofen-4.webp" alt="Wohnzimmer mit Speckstein-Kaminofen und Sitzgruppe" width="1400" height="788" loading="lazy" class="block h-auto w-full"></figure>
-        <span class="gal-fill" aria-hidden="true"></span>
-      </div>
-    </div>
-    <div class="reveal mt-12">
-      <h3 class="text-lg font-bold sm:text-xl">Bad mit Zementfliesen</h3>
-      <div class="gal-row mt-4">
-        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.750"><img src="bilder/fliesen/bad-fliesen-1.webp" alt="Bad mit bunten Zementfliesen am Boden, Badewanne und Wand-WC" width="1050" height="1400" loading="lazy" class="block h-auto w-full"></figure>
-        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:1.333"><img src="bilder/fliesen/bad-fliesen-2.webp" alt="Dusche mit bunten Zementfliesen und heller Waschtisch" width="1600" height="1200" loading="lazy" class="block h-auto w-full"></figure>
-        <span class="gal-fill" aria-hidden="true"></span>
-      </div>
-    </div>
-    <div class="reveal mt-12">
-      <h3 class="text-lg font-bold sm:text-xl">Bad mit freistehender Wanne</h3>
-      <div class="gal-row mt-4">
-        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:1.778"><img src="bilder/fliesen/bad-neu.webp" alt="Bad mit freistehender Badewanne, beleuchteter Nische und dunklen Wandfliesen" width="1600" height="900" loading="lazy" class="block h-auto w-full"></figure>
-        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:1.778"><img src="bilder/fliesen/bad-neu-1.webp" alt="Waschtisch mit Holzunterschrank und Mosaikbordüre" width="1600" height="900" loading="lazy" class="block h-auto w-full"></figure>
-        <span class="gal-fill" aria-hidden="true"></span>
-      </div>
-    </div>
-    <div class="reveal mt-12">
-      <h3 class="text-lg font-bold sm:text-xl">Grüner Kachel-Kaminofen</h3>
-      <div class="gal-row mt-4">
         <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.666"><img src="bilder/ofenbau/kachel-kaminofen-gruen.webp" alt="Grüner Kachel-Kaminofen mit Reliefkacheln und schwarzem Rauchrohr" width="933" height="1400" loading="lazy" class="block h-auto w-full"></figure>
         <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.666"><img src="bilder/ofenbau/kachel-kaminofen-gruen-2.webp" alt="Grüner Kachel-Kaminofen von der Seite im hellen Wohnraum" width="933" height="1400" loading="lazy" class="block h-auto w-full"></figure>
-        <span class="gal-fill" aria-hidden="true"></span>
-      </div>
-    </div>
-    <div class="reveal mt-12">
-      <h3 class="text-lg font-bold sm:text-xl">Flur mit Bodenfliesen</h3>
-      <div class="gal-row mt-4">
-        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.666"><img src="bilder/fliesen/fussbodenfliesen-1.webp" alt="Flur mit großformatigen Bodenfliesen in Holzoptik" width="933" height="1400" loading="lazy" class="block h-auto w-full"></figure>
-        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:2.222"><img src="bilder/fliesen/fussbodenfliesen-2.webp" alt="Raum mit Bodenfliesen in Holzoptik" width="1400" height="630" loading="lazy" class="block h-auto w-full"></figure>
-        <span class="gal-fill" aria-hidden="true"></span>
-      </div>
-    </div>
-    <div class="reveal mt-12">
-      <h3 class="text-lg font-bold sm:text-xl">Schornsteinanlagen</h3>
-      <div class="gal-row mt-4">
-        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.750"><img src="bilder/ofenbau/schornstein/edelstahlschornstein-1.webp" alt="Edelstahlschornstein an der Hauswand neben einer Terrasse" width="1050" height="1400" loading="lazy" class="block h-auto w-full"></figure>
-        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:1.688"><img src="bilder/ofenbau/schornstein/edelstahlschornstein-2.webp" alt="Dasselbe Haus mit Edelstahlschornstein vom Garten aus" width="1600" height="948" loading="lazy" class="block h-auto w-full"></figure>
-        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.750"><img src="bilder/ofenbau/schornstein/kaminofen-aussen.webp" alt="Kaminofen unter einer Holzpergola mit Edelstahlschornstein" width="1050" height="1400" loading="lazy" class="block h-auto w-full"></figure>
-        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:1.184"><img src="bilder/ofenbau/schornstein/schornstein-haus.webp" alt="Edelstahlschornstein an einem Wohnhaus mit Balkon" width="1400" height="1182" loading="lazy" class="block h-auto w-full"></figure>
-        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.750"><img src="bilder/ofenbau/schornstein/schornstein-gruenes-haus.webp" alt="Edelstahlschornstein an einem grünen Wohnhaus" width="1050" height="1400" loading="lazy" class="block h-auto w-full"></figure>
-        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.750"><img src="bilder/ofenbau/schornstein/schornstein-winter.webp" alt="Edelstahlschornstein an der Hauswand im Winter" width="1050" height="1400" loading="lazy" class="block h-auto w-full"></figure>
-        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.604"><img src="bilder/ofenbau/schornstein/schornstein-1.webp" alt="Freistehender Edelstahlschornstein am Einfamilienhaus" width="846" height="1400" loading="lazy" class="block h-auto w-full"></figure>
-        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.666"><img src="bilder/ofenbau/schornstein/schornstein-bau.webp" alt="Edelstahlschornstein an einem Haus mit Terrasse" width="933" height="1400" loading="lazy" class="block h-auto w-full"></figure>
-        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.750"><img src="bilder/ofenbau/schornstein/schornstein-dach-bau.webp" alt="Schornsteinkopf im Bau auf dem Dach" width="1050" height="1400" loading="lazy" class="block h-auto w-full"></figure>
-        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.450"><img src="bilder/ofenbau/schornstein/schornstein-dach.webp" alt="Fertiger Schornsteinkopf mit Schieferverkleidung und Edelstahlhauben" width="630" height="1400" loading="lazy" class="block h-auto w-full"></figure>
-        <span class="gal-fill" aria-hidden="true"></span>
-      </div>
-    </div>
-    <div class="reveal mt-12">
-      <h3 class="text-lg font-bold sm:text-xl">Weitere Kamine und Kaminöfen</h3>
-      <div class="gal-row mt-4">
         <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.666"><img src="bilder/ofenbau/panorama-kamin-fbf.webp" alt="Weißer Panoramakamin mit Sichtfenster über Eck" width="933" height="1400" loading="lazy" class="block h-auto w-full"></figure>
         <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.666"><img src="bilder/ofenbau/panorama-kamin-grosskeramik.webp" alt="Panoramakamin aus Großkeramik in Weiß" width="933" height="1400" loading="lazy" class="block h-auto w-full"></figure>
         <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.750"><img src="bilder/ofenbau/panorama-kaminofen-speckstein.webp" alt="Kaminofen mit Glasfront und grauer Specksteinverkleidung" width="1050" height="1400" loading="lazy" class="block h-auto w-full"></figure>
@@ -793,13 +697,60 @@ tailwind.config = {
         <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.666"><img src="bilder/ofenbau/speicher-kaminofen-fliesen.webp" alt="Weißer runder Speicher-Kaminofen vor gefliester Wand" width="933" height="1400" loading="lazy" class="block h-auto w-full"></figure>
         <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.666"><img src="bilder/ofenbau/kachelkamin-speicherofen.webp" alt="Weißer Speicher-Kaminofen mit Katze davor" width="933" height="1400" loading="lazy" class="block h-auto w-full"></figure>
         <span class="gal-fill" aria-hidden="true"></span>
+          </div>
+        </div>
       </div>
     </div>
+<div class="reveal mt-14">
+      <h3 class="border-b border-white/10 pb-3 text-2xl font-bold sm:text-3xl">Fliesen und Bäder</h3>
+      <div class="gal-row mt-6">
+        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.750"><img src="bilder/fliesen/bad-1.webp" alt="Bad mit Fliesen in Holzoptik, Waschtisch und Handtuchheizkörper" width="1050" height="1400" loading="lazy" class="block h-auto w-full"></figure>
+        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.750"><img src="bilder/fliesen/bad-2.webp" alt="Bad mit Fenster, Wand-WC, Hocker und Bodenfliesen in Holzoptik" width="1050" height="1400" loading="lazy" class="block h-auto w-full"></figure>
+        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.750"><img src="bilder/fliesen/bad-3.webp" alt="Handtuchheizkörper vor Wandfliesen in Holzoptik" width="1050" height="1400" loading="lazy" class="block h-auto w-full"></figure>
+        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.750"><img src="bilder/fliesen/bad-4.webp" alt="Dusche mit Glaswand und Regenbrause" width="1050" height="1400" loading="lazy" class="block h-auto w-full"></figure>
+        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.750"><img src="bilder/fliesen/bad-5.webp" alt="Bodengleiche Dusche mit Glaswand und Fliesen in Holzoptik" width="1050" height="1400" loading="lazy" class="block h-auto w-full"></figure>
+        <span class="gal-fill" aria-hidden="true"></span>
+      </div>
+      <div id="gal-more-2" class="gal-more" aria-hidden="true">
+        <div class="gal-more-inner">
+          <div class="gal-row pt-3 sm:pt-4">
+        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.750"><img src="bilder/fliesen/bad-fliesen-1.webp" alt="Bad mit bunten Zementfliesen am Boden, Badewanne und Wand-WC" width="1050" height="1400" loading="lazy" class="block h-auto w-full"></figure>
+        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:1.333"><img src="bilder/fliesen/bad-fliesen-2.webp" alt="Dusche mit bunten Zementfliesen und heller Waschtisch" width="1600" height="1200" loading="lazy" class="block h-auto w-full"></figure>
+        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:1.778"><img src="bilder/fliesen/bad-neu.webp" alt="Bad mit freistehender Badewanne, beleuchteter Nische und dunklen Wandfliesen" width="1600" height="900" loading="lazy" class="block h-auto w-full"></figure>
+        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:1.778"><img src="bilder/fliesen/bad-neu-1.webp" alt="Waschtisch mit Holzunterschrank und Mosaikbordüre" width="1600" height="900" loading="lazy" class="block h-auto w-full"></figure>
+        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.666"><img src="bilder/fliesen/fussbodenfliesen-1.webp" alt="Flur mit großformatigen Bodenfliesen in Holzoptik" width="933" height="1400" loading="lazy" class="block h-auto w-full"></figure>
+        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:2.222"><img src="bilder/fliesen/fussbodenfliesen-2.webp" alt="Raum mit Bodenfliesen in Holzoptik" width="1400" height="630" loading="lazy" class="block h-auto w-full"></figure>
+        <span class="gal-fill" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+<div class="reveal mt-14">
+      <h3 class="border-b border-white/10 pb-3 text-2xl font-bold sm:text-3xl">Schornsteine</h3>
+      <div class="gal-row mt-6">
+        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.750"><img src="bilder/ofenbau/schornstein/edelstahlschornstein-1.webp" alt="Edelstahlschornstein an der Hauswand neben einer Terrasse" width="1050" height="1400" loading="lazy" class="block h-auto w-full"></figure>
+        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:1.688"><img src="bilder/ofenbau/schornstein/edelstahlschornstein-2.webp" alt="Dasselbe Haus mit Edelstahlschornstein vom Garten aus" width="1600" height="948" loading="lazy" class="block h-auto w-full"></figure>
+        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.750"><img src="bilder/ofenbau/schornstein/kaminofen-aussen.webp" alt="Kaminofen unter einer Holzpergola mit Edelstahlschornstein" width="1050" height="1400" loading="lazy" class="block h-auto w-full"></figure>
+        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:1.184"><img src="bilder/ofenbau/schornstein/schornstein-haus.webp" alt="Edelstahlschornstein an einem Wohnhaus mit Balkon" width="1400" height="1182" loading="lazy" class="block h-auto w-full"></figure>
+        <span class="gal-fill" aria-hidden="true"></span>
+      </div>
+      <div id="gal-more-3" class="gal-more" aria-hidden="true">
+        <div class="gal-more-inner">
+          <div class="gal-row pt-3 sm:pt-4">
+        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.750"><img src="bilder/ofenbau/schornstein/schornstein-gruenes-haus.webp" alt="Edelstahlschornstein an einem grünen Wohnhaus" width="1050" height="1400" loading="lazy" class="block h-auto w-full"></figure>
+        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.750"><img src="bilder/ofenbau/schornstein/schornstein-winter.webp" alt="Edelstahlschornstein an der Hauswand im Winter" width="1050" height="1400" loading="lazy" class="block h-auto w-full"></figure>
+        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.604"><img src="bilder/ofenbau/schornstein/schornstein-1.webp" alt="Freistehender Edelstahlschornstein am Einfamilienhaus" width="846" height="1400" loading="lazy" class="block h-auto w-full"></figure>
+        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.666"><img src="bilder/ofenbau/schornstein/schornstein-bau.webp" alt="Edelstahlschornstein an einem Haus mit Terrasse" width="933" height="1400" loading="lazy" class="block h-auto w-full"></figure>
+        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.750"><img src="bilder/ofenbau/schornstein/schornstein-dach-bau.webp" alt="Schornsteinkopf im Bau auf dem Dach" width="1050" height="1400" loading="lazy" class="block h-auto w-full"></figure>
+        <figure class="gal-item zoom-wrap overflow-hidden rounded-lg" style="--r:0.450"><img src="bilder/ofenbau/schornstein/schornstein-dach.webp" alt="Fertiger Schornsteinkopf mit Schieferverkleidung und Edelstahlhauben" width="630" height="1400" loading="lazy" class="block h-auto w-full"></figure>
+        <span class="gal-fill" aria-hidden="true"></span>
+          </div>
+        </div>
       </div>
     </div>
 
     <div class="mt-12 text-center">
-      <button id="gal-toggle" type="button" aria-expanded="false" aria-controls="gal-more" class="inline-flex items-center gap-2 rounded-md border-2 border-cream/60 px-7 py-3.5 text-base font-semibold text-cream transition hover:bg-cream hover:text-coal"><span data-label>Mehr Bilder zeigen</span><span class="gal-chev" aria-hidden="true">&#9662;</span></button>
+      <button id="gal-toggle" type="button" aria-expanded="false" aria-controls="gal-more-1 gal-more-2 gal-more-3" class="inline-flex items-center gap-2 rounded-md border-2 border-cream/60 px-7 py-3.5 text-base font-semibold text-cream transition hover:bg-cream hover:text-coal"><span data-label>Mehr Bilder zeigen</span><span class="gal-chev" aria-hidden="true">&#9662;</span></button>
     </div>
   </div>
 </section>
@@ -847,7 +798,7 @@ tailwind.config = {
   <div class="mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:items-center">
     <div class="reveal">
       <h2 class="text-3xl font-extrabold tracking-tight sm:text-4xl">Ich bin Jörg Lemke, Fliesenlegermeister und Ofenbauer aus Eilenburg</h2>
-      <p class="mt-6 text-lg leading-relaxed text-ash">Ich bin Fliesenlegermeister und arbeite seit meiner Lehre 1986 im Kachelofen- und Kaminofenbau. Ich berate Sie persönlich, erstelle auf Wunsch Ihren 3D-Entwurf und begleite die Umsetzung von der ersten Idee bis zum fertigen Ergebnis.</p>
+      <p class="mt-6 text-lg leading-relaxed text-ash">Ich bin Fliesenlegermeister und arbeite seit meinem Berufsabschluss als Ofensetzer 1982 im Kachelofen- und Kaminofenbau. Ich berate Sie persönlich, erstelle auf Wunsch Ihren 3D-Entwurf und begleite die Umsetzung von der ersten Idee bis zum fertigen Ergebnis.</p>
       <p class="mt-4 text-lg leading-relaxed text-ash">Gern gebe ich Ihnen nützliche Hinweise und Tipps, damit Ihr Ofen oder Ihr Bad genau so wird, wie Sie es sich vorstellen.</p>
     </div>
     <figure class="reveal d1 mx-auto w-full max-w-md">
@@ -875,17 +826,17 @@ tailwind.config = {
     <div class="mt-12 grid gap-6 md:grid-cols-3">
       <figure class="reveal lift flex flex-col rounded-xl bg-coal3 p-8 shadow-sm">
         <p class="text-amber-500" aria-hidden="true">★★★★★</p>
-        <blockquote class="mt-4 flex-1 text-lg leading-relaxed text-cream/90">„Er hat zu unserer vollsten Zufriedenheit unseren neuen Kaminofen eingebaut.“</blockquote>
-        <figcaption class="mt-6 text-sm font-semibold text-ash">H. L., Google-Rezension</figcaption>
+        <blockquote class="mt-4 flex-1 text-lg leading-relaxed text-cream/90">„Der Anschluss unseres Kamins wurde fachgerecht, zuverlässig und sauber ausgeführt. Von der ersten Kontaktaufnahme bis zur Fertigstellung hat alles bestens funktioniert.“</blockquote>
+        <figcaption class="mt-6 text-sm font-semibold text-ash">A. B., Google-Rezension</figcaption>
       </figure>
       <figure class="reveal d1 lift flex flex-col rounded-xl bg-coal3 p-8 shadow-sm">
         <p class="text-amber-500" aria-hidden="true">★★★★★</p>
-        <blockquote class="mt-4 flex-1 text-lg leading-relaxed text-cream/90">„Sowohl die Ofenbau-Arbeiten als auch die Fliesenlegerarbeiten wurden fachgerecht, sauber und mit hoher handwerklicher Präzision ausgeführt.“</blockquote>
-        <figcaption class="mt-6 text-sm font-semibold text-ash">S. M., Google-Rezension</figcaption>
+        <blockquote class="mt-4 flex-1 text-lg leading-relaxed text-cream/90">„Ofenbau und Fliesenlegearbeiten wurden sehr gut und zur höchsten Zufriedenheit ausgeführt. Es wurde ordentlich und vorausschauend beraten.“</blockquote>
+        <figcaption class="mt-6 text-sm font-semibold text-ash">A. A., Google-Rezension</figcaption>
       </figure>
       <figure class="reveal d2 lift flex flex-col rounded-xl bg-coal3 p-8 shadow-sm">
         <p class="text-amber-500" aria-hidden="true">★★★★★</p>
-        <blockquote class="mt-4 flex-1 text-lg leading-relaxed text-cream/90">„Es wurde ordentlich und vorausschauend beraten.“</blockquote>
+        <blockquote class="mt-4 flex-1 text-lg leading-relaxed text-cream/90">„Er hat zu unserer vollsten Zufriedenheit unseren neuen Kaminofen eingebaut. Seine Arbeitsweise war sauber und korrekt.“</blockquote>
         <figcaption class="mt-6 text-sm font-semibold text-ash">Google-Rezension</figcaption>
       </figure>
     </div>
@@ -1113,6 +1064,7 @@ tailwind.config = {
       if (floaded) return;
       floaded = true;
       plate.src = 'bilder/ofen-frames/plate.webp';
+      plateQ.src = 'bilder/ofen-frames/plate-quer.webp';
       /* Bei reduzierter Bewegung genügt das letzte Bild */
       const from = reduce ? FN - 1 : 0;
       for (let i = from; i < FN; i++) {
@@ -1131,12 +1083,15 @@ tailwind.config = {
       fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       fdraw();
     }
-    /* Hochformat: Lemkes Foto mit dem Bild über dem Kamin als Hintergrund, die Animation sitzt passgenau darin */
-    const PLATE = { w: 1440, h: 2160, fy: 886 };
+    /* Lemkes Kaminbild als Hintergrund, die Animation sitzt passgenau darin (Zeilen fy bis fy + 960) */
+    const PLATE = { w: 1440, h: 2160, fy: 835 };
     const plate = new Image(); let plateOk = false;
     plate.onload = () => { plateOk = true; fdraw(); };
+    /* Querformat: dasselbe Bild ohne das Waldbild über dem Kamin */
+    const plateQ = new Image(); let plateQOk = false;
+    plateQ.onload = () => { plateQOk = true; fdraw(); };
     /* Lage jedes Zoom-Bilds im letzten Tür-Bild (1440 x 960), vorab vermessen */
-    const ZR = [[2.5,2.2,1435.0,956.6],[7.1,5.7,1426.1,951.2],[9.6,7.8,1421.4,948.0],[14.8,12.2,1411.5,941.3],[17.7,14.6,1406.0,937.5],[24.3,19.8,1393.6,929.7],[31.1,25.4,1380.5,921.2],[34.7,28.2,1373.7,917.0],[42.2,34.2,1359.4,907.9],[46.2,37.3,1351.9,903.1],[54.9,44.4,1335.4,892.6],[64.0,51.6,1318.1,881.7],[68.6,55.4,1309.5,876.0],[78.2,63.3,1291.3,864.2],[83.1,67.5,1281.9,857.8],[93.8,76.1,1261.7,844.9],[105.0,85.1,1240.3,831.3],[110.5,89.7,1229.9,824.7],[122.0,99.0,1208.3,810.9],[128.0,103.9,1197.1,803.6],[140.6,113.8,1173.5,788.8],[146.8,119.0,1161.8,780.8],[159.4,129.4,1138.1,765.4],[172.3,139.9,1113.8,749.8],[179.1,145.5,1101.1,741.7],[192.7,156.3,1075.5,725.5],[199.7,161.8,1062.5,717.4],[213.7,173.0,1036.2,700.9],[228.0,184.5,1009.4,684.0],[235.1,190.2,996.0,675.4],[249.8,201.9,968.6,658.0],[257.3,207.8,954.5,649.2],[271.9,219.9,927.2,631.3],[286.3,231.9,900.2,613.6],[293.6,237.9,886.5,604.7],[308.3,250.7,858.4,586.1],[315.5,256.8,844.7,577.0],[329.9,268.8,817.2,559.2],[344.5,281.1,789.4,541.0],[352.2,287.3,775.4,531.8],[366.7,299.9,747.8,513.2],[373.7,306.2,734.5,503.9],[388.1,318.2,707.3,486.2],[402.2,330.4,680.5,468.0],[409.5,336.6,666.6,458.9],[422.9,348.5,641.1,441.1],[429.6,354.7,628.4,432.0],[442.9,365.6,603.2,415.7],[456.2,376.8,577.8,398.8],[462.0,382.2,566.6,390.6],[474.5,394.1,542.9,373.1],[480.0,399.4,532.3,365.1],[494.4,408.9,505.7,350.4],[506.7,419.7,482.6,334.4],[511.9,424.2,472.6,327.3],[522.7,434.0,452.2,312.4],[527.7,438.7,442.4,305.2],[538.9,447.7,421.8,291.3],[544.7,453.3,411.0,283.0],[554.6,462.0,392.1,269.7],[563.7,469.5,374.9,257.7],[569.4,474.0,364.6,250.9],[576.4,480.9,350.8,239.9],[580.3,485.0,343.2,233.5],[589.1,491.7,326.7,223.0],[595.9,498.0,313.7,213.0],[599.5,502.1,306.8,206.7],[605.9,506.8,294.2,198.8],[609.1,510.1,288.3,193.7],[615.7,515.0,276.0,185.7],[621.5,519.7,265.0,177.8],[624.2,522.2,259.6,173.8],[628.6,525.6,250.9,168.1],[631.3,527.9,245.9,164.6],[635.1,531.1,238.6,158.9]];
+    const ZR = [[-0.0,0.1,1440.3,960.1],[0.0,0.0,1440.2,960.2],[0.1,0.1,1440.2,960.2],[0.6,0.3,1439.5,959.7],[0.9,0.5,1438.9,959.3],[2.3,1.5,1435.9,957.3],[4.4,2.9,1432.0,954.6],[5.5,3.8,1429.6,953.1],[8.3,5.8,1424.1,949.4],[10.2,6.9,1420.8,947.3],[14.6,9.9,1412.1,942.0],[19.6,13.5,1402.2,935.6],[22.5,15.4,1396.7,932.1],[28.9,19.7,1384.3,924.3],[32.3,22.1,1377.7,920.0],[40.4,27.5,1362.1,910.3],[49.3,33.5,1345.0,899.4],[54.1,36.8,1335.9,893.7],[64.0,43.6,1316.9,881.7],[69.2,47.1,1307.0,875.4],[80.5,54.9,1285.4,861.5],[86.6,59.1,1273.9,854.2],[98.9,67.6,1250.2,839.1],[111.9,76.5,1225.5,823.3],[118.6,81.2,1212.7,815.0],[132.5,91.0,1186.3,797.7],[139.6,95.9,1172.5,789.0],[153.9,105.8,1145.5,771.4],[168.3,115.9,1118.1,753.5],[175.8,121.2,1103.7,744.2],[190.8,132.2,1074.7,724.9],[198.4,137.6,1060.0,715.3],[213.6,148.4,1031.0,696.3],[228.7,159.4,1001.8,676.8],[236.5,165.3,986.8,666.6],[251.8,176.6,957.3,646.6],[259.5,182.2,942.4,636.7],[274.8,193.2,912.9,617.4],[289.9,204.1,884.0,598.0],[297.4,209.6,869.7,588.5],[312.3,220.3,840.9,569.5],[319.6,225.7,826.7,560.0],[334.1,236.1,798.8,541.7],[348.2,246.5,771.8,523.6],[355.2,251.6,758.3,514.6],[369.0,261.7,731.5,496.7],[375.9,266.7,718.1,487.8],[388.8,276.7,693.5,470.5],[400.2,286.4,671.1,453.5],[406.3,291.1,659.5,445.2],[417.1,300.6,637.9,428.6],[422.6,305.2,627.3,420.5],[432.8,313.7,607.1,405.4],[443.6,322.2,586.1,390.3],[449.2,326.5,575.3,382.8],[461.1,335.1,552.4,367.6],[467.0,339.1,541.2,360.4],[477.6,346.7,521.1,346.9],[482.3,350.6,511.8,340.1],[492.3,357.2,492.8,328.0],[502.0,363.7,474.5,316.5],[506.7,367.0,465.5,310.5],[515.2,373.0,449.2,299.8],[518.6,375.9,442.5,294.5],[526.1,381.2,428.1,285.1],[533.8,386.4,413.5,275.9],[536.2,389.2,408.4,270.9],[542.7,393.4,396.2,263.4],[545.2,395.8,391.5,259.2],[550.6,399.5,380.9,252.4],[555.0,403.1,372.1,245.9],[556.9,405.2,368.6,242.3],[560.0,408.3,362.1,236.8],[562.2,409.9,357.7,234.1],[564.3,412.2,353.6,229.9]];
     const fFloorC = {};
     function floorColor(src, key, y) {
       if (fFloorC[key]) return fFloorC[key];
@@ -1161,11 +1116,11 @@ tailwind.config = {
       const hd = document.getElementById('site-header');
       const top = hd ? hd.offsetHeight : 0;
       const ah = h - top, asp = w / ah;
-      const portrait = asp < 0.95 && plateOk;
-      const FY = portrait ? PLATE.fy : 0;
-      const WH = portrait ? PLATE.h : 960;
+      const portrait = asp < 0.95;
+      const FY = plateOk ? PLATE.fy : 0;
+      const WH = plateOk ? PLATE.h : 960;
       /* Kamera während der Tür: ganzer Kamin mit etwas Luft, im Hochformat mit dem Bild darüber */
-      const doorBox = portrait ? [144, 400, 1152, 1820] : [173, 34, 1224, 883];
+      const doorBox = !plateOk ? [130, 0, 1270, 960] : portrait ? [130, 180, 1270, 1700] : [130, 770, 1270, 1070];
       let cam = fitAround(doorBox, asp);
       const fi = Math.round(fcur);
       const zk = fi - (FDOOR + 1);
@@ -1184,20 +1139,17 @@ tailwind.config = {
       fctx.clearRect(0, 0, w, h);
       fctx.setTransform(dpr * S, 0, 0, dpr * S, -cam[0] * S * dpr, (top - cam[1] * S) * dpr);
       const door = zk >= 0 ? (fframes[FDOOR] || img) : img;
-      const base = portrait ? plate : door;
+      const pl = !portrait && plateQOk ? plateQ : plate;
+      const base = plateOk ? pl : door;
       const bw = base.width, bh = base.height;
       /* Ränder außerhalb des Bildes: Wand und Sockelleiste seitlich/oben verlängern, unten Bodenfarbe */
       fctx.drawImage(base, 0, 0, 2, bh, -4000, 0, 4000, WH);
       fctx.drawImage(base, bw - 2, 0, 2, bh, 1440, 0, 4000, WH);
       fctx.drawImage(base, 0, 0, bw, 2, -4000, -4000, 9440, 4000);
-      fctx.fillStyle = portrait ? floorColor(plate, 'p', plate.height - 10) : floorColor(door, 'f', door.height - 10);
+      fctx.fillStyle = floorColor(base, plateOk ? 'p' : 'f', base.height - 10);
       fctx.fillRect(-4000, WH - 1, 9440, 4000);
-      if (portrait) {
-        fctx.drawImage(plate, 0, 0, 1440, PLATE.h);
-        fctx.drawImage(door, 0, 100, 1440, 800, 0, FY + 100, 1440, 800);
-      } else {
-        fctx.drawImage(door, 0, 0, 1440, 960);
-      }
+      if (plateOk) fctx.drawImage(pl, 0, 0, 1440, PLATE.h);
+      fctx.drawImage(door, 0, FY, 1440, 960);
       if (zk >= 0) {
         const r = ZR[Math.min(zk, ZR.length - 1)];
         fctx.drawImage(img, r[0], r[1] + FY, r[2], r[3]);
@@ -1244,15 +1196,14 @@ tailwind.config = {
   }
 
   /* Galerie: mehr Bilder aufklappen */
-  const galMore = $('#gal-more'), galBtn = $('#gal-toggle');
-  if (galMore && galBtn) {
+  const galMores = $$('.gal-more'), galBtn = $('#gal-toggle');
+  if (galMores.length && galBtn) {
     galBtn.addEventListener('click', () => {
-      const open = !galMore.classList.contains('open');
-      galMore.classList.toggle('open', open);
-      galMore.setAttribute('aria-hidden', String(!open));
+      const open = galBtn.getAttribute('aria-expanded') !== 'true';
+      galMores.forEach(g => { g.classList.toggle('open', open); g.setAttribute('aria-hidden', String(!open)); });
       galBtn.setAttribute('aria-expanded', String(open));
       $('[data-label]', galBtn).textContent = open ? 'Weniger Bilder zeigen' : 'Mehr Bilder zeigen';
-      if (open) $$('.reveal', galMore).forEach(el => el.classList.add('in'));
+      if (open) galMores.forEach(g => $$('.reveal', g).forEach(el => el.classList.add('in')));
       else galBtn.closest('section').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
     });
   }
