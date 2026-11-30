@@ -211,7 +211,7 @@ tailwind.config = {
   .marquee .text-accent { color: #F26A1B; text-shadow: 0 0 12px #F26A1B; }
 
   /* CTA mit echtem Feuer */
-  .cta-bg { position: absolute; inset: -6%; z-index: -1; background: linear-gradient(180deg, #0B0806 0%, rgba(11,8,6,.62) 30%, rgba(11,8,6,.55) 70%, #0B0806 100%), url('bilder/ofen-frames/f_160.webp') center 60% / cover; animation: breathe 9s ease-in-out infinite; }
+  .cta-bg { position: absolute; inset: -6%; z-index: -1; background: linear-gradient(180deg, #0B0806 0%, rgba(11,8,6,.62) 30%, rgba(11,8,6,.55) 70%, #0B0806 100%), url('bilder/ofen-frames/f_240.webp') center 60% / cover; animation: breathe 9s ease-in-out infinite; }
   @keyframes breathe { 0%, 100% { transform: scale(1); filter: brightness(.95); } 50% { transform: scale(1.06); filter: brightness(1.12); } }
 
   /* Formular, FAQ, Fußzeile */
@@ -1040,8 +1040,8 @@ tailwind.config = {
   const fireCanvas = $('#fire-canvas');
   if (fireSec && fireCanvas) {
     const fctx = fireCanvas.getContext('2d');
-    const FN = 160;
-    const FDOOR = 84; /* letztes Bild der Türbewegung */
+    const FN = 240;
+    const FDOOR = 120; /* letztes Bild der Türbewegung */
     const fframes = new Array(FN);
     const fireCap = $('#fire-cap');
     const fT1 = $('#fire-t1'), fT2 = $('#fire-t2');
@@ -1091,7 +1091,7 @@ tailwind.config = {
     const plateQ = new Image(); let plateQOk = false;
     plateQ.onload = () => { plateQOk = true; fdraw(); };
     /* Lage jedes Zoom-Bilds im letzten Tür-Bild (1440 x 960), vorab vermessen */
-    const ZR = [[-0.0,0.1,1440.3,960.1],[0.0,0.0,1440.2,960.2],[0.1,0.1,1440.2,960.2],[0.6,0.3,1439.5,959.7],[0.9,0.5,1438.9,959.3],[2.3,1.5,1435.9,957.3],[4.4,2.9,1432.0,954.6],[5.5,3.8,1429.6,953.1],[8.3,5.8,1424.1,949.4],[10.2,6.9,1420.8,947.3],[14.6,9.9,1412.1,942.0],[19.6,13.5,1402.2,935.6],[22.5,15.4,1396.7,932.1],[28.9,19.7,1384.3,924.3],[32.3,22.1,1377.7,920.0],[40.4,27.5,1362.1,910.3],[49.3,33.5,1345.0,899.4],[54.1,36.8,1335.9,893.7],[64.0,43.6,1316.9,881.7],[69.2,47.1,1307.0,875.4],[80.5,54.9,1285.4,861.5],[86.6,59.1,1273.9,854.2],[98.9,67.6,1250.2,839.1],[111.9,76.5,1225.5,823.3],[118.6,81.2,1212.7,815.0],[132.5,91.0,1186.3,797.7],[139.6,95.9,1172.5,789.0],[153.9,105.8,1145.5,771.4],[168.3,115.9,1118.1,753.5],[175.8,121.2,1103.7,744.2],[190.8,132.2,1074.7,724.9],[198.4,137.6,1060.0,715.3],[213.6,148.4,1031.0,696.3],[228.7,159.4,1001.8,676.8],[236.5,165.3,986.8,666.6],[251.8,176.6,957.3,646.6],[259.5,182.2,942.4,636.7],[274.8,193.2,912.9,617.4],[289.9,204.1,884.0,598.0],[297.4,209.6,869.7,588.5],[312.3,220.3,840.9,569.5],[319.6,225.7,826.7,560.0],[334.1,236.1,798.8,541.7],[348.2,246.5,771.8,523.6],[355.2,251.6,758.3,514.6],[369.0,261.7,731.5,496.7],[375.9,266.7,718.1,487.8],[388.8,276.7,693.5,470.5],[400.2,286.4,671.1,453.5],[406.3,291.1,659.5,445.2],[417.1,300.6,637.9,428.6],[422.6,305.2,627.3,420.5],[432.8,313.7,607.1,405.4],[443.6,322.2,586.1,390.3],[449.2,326.5,575.3,382.8],[461.1,335.1,552.4,367.6],[467.0,339.1,541.2,360.4],[477.6,346.7,521.1,346.9],[482.3,350.6,511.8,340.1],[492.3,357.2,492.8,328.0],[502.0,363.7,474.5,316.5],[506.7,367.0,465.5,310.5],[515.2,373.0,449.2,299.8],[518.6,375.9,442.5,294.5],[526.1,381.2,428.1,285.1],[533.8,386.4,413.5,275.9],[536.2,389.2,408.4,270.9],[542.7,393.4,396.2,263.4],[545.2,395.8,391.5,259.2],[550.6,399.5,380.9,252.4],[555.0,403.1,372.1,245.9],[556.9,405.2,368.6,242.3],[560.0,408.3,362.1,236.8],[562.2,409.9,357.7,234.1],[564.3,412.2,353.6,229.9]];
+    const ZR = [[-0.0,0.1,1440.3,960.1],[-0.1,0.0,1440.4,960.2],[-0.0,0.0,1440.3,960.2],[0.0,0.1,1440.3,960.2],[0.1,0.1,1440.1,960.1],[0.4,0.3,1439.6,959.7],[0.8,0.5,1439.0,959.3],[1.4,1.0,1437.6,958.4],[2.2,1.5,1436.0,957.3],[3.3,2.2,1434.1,956.0],[4.3,3.0,1432.0,954.6],[5.5,3.9,1429.6,953.1],[6.8,4.8,1427.0,951.3],[8.4,5.9,1424.0,949.4],[10.2,7.0,1420.7,947.3],[12.3,8.4,1416.5,944.8],[14.6,10.0,1412.0,942.0],[16.9,11.7,1407.5,938.9],[19.6,13.6,1402.3,935.6],[22.5,15.5,1396.7,932.1],[25.5,17.6,1390.8,928.3],[28.8,19.8,1384.4,924.4],[32.3,22.2,1377.8,920.1],[36.1,24.8,1370.3,915.4],[40.4,27.7,1362.2,910.3],[44.7,30.6,1353.8,905.0],[49.3,33.7,1345.0,899.4],[54.1,37.0,1336.0,893.7],[58.8,40.3,1326.7,887.8],[63.9,43.7,1317.0,881.7],[69.1,47.3,1307.0,875.4],[74.7,51.1,1296.4,868.6],[80.5,55.1,1285.5,861.5],[86.5,59.3,1274.0,854.2],[92.6,63.5,1262.2,846.7],[98.9,67.8,1250.1,839.1],[105.3,72.2,1238.0,831.2],[111.8,76.7,1225.5,823.2],[118.6,81.4,1212.6,815.0],[125.4,86.3,1199.7,806.4],[132.4,91.2,1186.2,797.7],[139.5,96.2,1172.5,789.0],[146.8,101.2,1158.8,780.1],[153.9,106.1,1145.4,771.4],[161.1,111.1,1131.7,762.5],[168.4,116.2,1117.9,753.5],[175.9,121.5,1103.6,744.2],[183.5,127.1,1089.0,734.5],[191.1,132.5,1074.3,724.8],[198.7,137.9,1059.7,715.2],[206.4,143.5,1044.9,705.4],[213.8,148.8,1030.7,696.1],[221.3,154.4,1016.2,686.3],[228.9,159.9,1001.5,676.6],[236.7,165.8,986.5,666.4],[244.3,171.4,971.8,656.5],[251.9,177.1,957.0,646.4],[259.6,182.7,942.1,636.5],[267.3,188.3,927.2,626.8],[274.9,193.8,912.6,617.0],[282.5,199.3,898.1,607.3],[290.0,204.8,883.7,597.6],[297.5,210.2,869.4,588.1],[305.0,215.6,855.1,578.5],[312.4,221.0,840.6,569.0],[319.8,226.4,826.3,559.5],[327.0,231.7,812.2,550.3],[334.2,237.0,798.4,541.2],[341.1,242.2,785.1,532.0],[348.1,247.4,771.5,522.9],[355.1,252.6,758.0,513.9],[362.0,257.7,744.6,504.8],[368.8,262.8,731.3,495.9],[375.8,267.8,717.9,487.0],[382.6,272.8,705.0,478.3],[389.0,277.9,692.8,469.6],[394.9,282.8,681.3,461.0],[400.5,287.7,670.1,452.4],[406.6,292.4,658.5,444.2],[412.6,297.4,646.9,435.6],[417.7,302.1,636.6,427.4],[423.2,306.7,625.9,419.3],[428.4,311.0,615.6,411.6],[433.4,315.4,605.7,404.0],[438.6,319.8,595.5,396.2],[443.9,324.1,585.1,388.7],[449.4,328.3,574.4,381.3],[455.3,332.9,563.0,373.5],[461.3,337.3,551.5,365.6],[467.2,341.4,540.4,358.4],[472.3,345.4,530.5,351.3],[477.0,349.6,521.3,344.0],[481.7,353.5,512.0,337.2],[487.1,357.0,501.9,330.9],[492.3,360.6,492.2,324.5],[497.4,364.2,482.8,318.4],[502.1,367.7,473.7,312.3],[506.9,371.0,464.7,306.3],[511.4,374.0,456.1,300.9],[515.2,377.2,448.6,295.4],[518.6,380.0,441.8,290.2],[521.4,383.3,436.0,284.7],[525.6,386.1,428.2,279.6],[530.2,388.9,419.8,274.8],[534.0,391.6,412.4,270.1],[536.4,394.4,407.4,265.2],[540.1,396.4,400.4,261.4],[542.9,399.0,395.1,257.0],[545.5,401.4,390.3,253.0],[547.5,403.8,386.1,248.8],[550.2,405.9,380.9,245.1],[552.9,407.8,375.6,241.6],[554.7,409.6,371.9,238.5],[556.5,411.6,368.4,235.0],[558.2,413.1,365.1,232.5],[559.9,414.7,361.7,229.6],[562.1,416.2,357.4,227.0],[562.6,417.9,355.8,224.4],[563.5,419.1,354.2,222.2]];
     const fFloorC = {};
     function floorColor(src, key, y) {
       if (fFloorC[key]) return fFloorC[key];
@@ -1107,9 +1107,23 @@ tailwind.config = {
     /* kleinstes Rechteck im Bildschirmformat, das r enthält / größtes, das in r passt */
     function fitAround(r, asp) { let W = r[2], H = W / asp; if (H < r[3]) { H = r[3]; W = H * asp; } return [r[0] + r[2] / 2 - W / 2, r[1] + r[3] / 2 - H / 2, W, H]; }
     function fitInside(r, asp) { let W = r[2], H = W / asp; if (H > r[3]) { H = r[3]; W = H * asp; } return [r[0] + r[2] / 2 - W / 2, r[1] + r[3] / 2 - H / 2, W, H]; }
+    /* nächstes geladenes Bild (falls ein Bild noch lädt) */
+    function fget(k) {
+      k = Math.max(0, Math.min(FN - 1, k));
+      if (fframes[k]) return fframes[k];
+      for (let j = k; j >= 0; j--) if (fframes[j]) return fframes[j];
+      return null;
+    }
+    /* Zoom-Rechteck stufenlos zwischen zwei vermessenen Bildern */
+    function zrect(z) {
+      z = Math.max(0, Math.min(ZR.length - 1, z));
+      const k = Math.floor(z), u = z - k, A = ZR[k], B = ZR[Math.min(k + 1, ZR.length - 1)];
+      return [A[0] + (B[0] - A[0]) * u, A[1] + (B[1] - A[1]) * u, A[2] + (B[2] - A[2]) * u, A[3] + (B[3] - A[3]) * u];
+    }
     function fdraw() {
-      let img = fframes[Math.round(fcur)];
-      if (!img) { for (let k = Math.round(fcur); k >= 0; k--) { if (fframes[k]) { img = fframes[k]; break; } } }
+      const fc = Math.max(0, Math.min(FN - 1, fcur));
+      const i0 = Math.floor(fc), i1 = Math.min(i0 + 1, FN - 1), al = fc - i0;
+      const img = fget(i0);
       if (!img) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const w = fireCanvas.clientWidth, h = fireCanvas.clientHeight;
@@ -1122,12 +1136,11 @@ tailwind.config = {
       /* Kamera während der Tür: ganzer Kamin mit etwas Luft, im Hochformat mit dem Bild darüber */
       const doorBox = !plateOk ? [130, 0, 1270, 960] : portrait ? [130, 180, 1270, 1700] : [130, 770, 1270, 1070];
       let cam = fitAround(doorBox, asp);
-      const fi = Math.round(fcur);
-      const zk = fi - (FDOOR + 1);
-      if (zk >= 0) {
-        /* Fahrt ins Feuer: Kamera gleitet vom ganzen Kamin bis das Feuer den Bildschirm füllt */
-        const r = ZR[Math.min(zk, ZR.length - 1)];
-        let t = zk / (ZR.length - 1); t = t * t * (3 - 2 * t);
+      /* stufenlose Position in der Fahrt ins Feuer (kleiner 0 = noch Tür) */
+      const zf = fc - (FDOOR + 1);
+      if (zf > 0) {
+        const r = zrect(zf);
+        let t = Math.min(zf / (ZR.length - 1), 1); t = t * t * (3 - 2 * t);
         const c2 = fitInside([r[0], r[1] + FY, r[2], r[3]], asp);
         const cx = (cam[0] + cam[2] / 2) + ((c2[0] + c2[2] / 2) - (cam[0] + cam[2] / 2)) * t;
         const cy = (cam[1] + cam[3] / 2) + ((c2[1] + c2[3] / 2) - (cam[1] + cam[3] / 2)) * t;
@@ -1138,7 +1151,8 @@ tailwind.config = {
       fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       fctx.clearRect(0, 0, w, h);
       fctx.setTransform(dpr * S, 0, 0, dpr * S, -cam[0] * S * dpr, (top - cam[1] * S) * dpr);
-      const door = zk >= 0 ? (fframes[FDOOR] || img) : img;
+      fctx.imageSmoothingQuality = 'high';
+      const door = i0 <= FDOOR ? img : (fget(FDOOR) || img);
       const pl = !portrait && plateQOk ? plateQ : plate;
       const base = plateOk ? pl : door;
       const bw = base.width, bh = base.height;
@@ -1150,9 +1164,16 @@ tailwind.config = {
       fctx.fillRect(-4000, WH - 1, 9440, 4000);
       if (plateOk) fctx.drawImage(pl, 0, 0, 1440, PLATE.h);
       fctx.drawImage(door, 0, FY, 1440, 960);
-      if (zk >= 0) {
-        const r = ZR[Math.min(zk, ZR.length - 1)];
-        fctx.drawImage(img, r[0], r[1] + FY, r[2], r[3]);
+      /* weiche Überblendung zum nächsten Bild */
+      const nx = al > 0.001 && i1 !== i0 ? fframes[i1] : null;
+      if (i0 < FDOOR) {
+        if (nx) { fctx.globalAlpha = al; fctx.drawImage(nx, 0, FY, 1440, 960); fctx.globalAlpha = 1; }
+      } else if (i0 === FDOOR) {
+        if (nx) { const r = ZR[0]; fctx.globalAlpha = al; fctx.drawImage(nx, r[0], r[1] + FY, r[2], r[3]); fctx.globalAlpha = 1; }
+      } else {
+        const k0 = i0 - (FDOOR + 1), r0 = ZR[Math.min(k0, ZR.length - 1)];
+        fctx.drawImage(img, r0[0], r0[1] + FY, r0[2], r0[3]);
+        if (nx) { const r1 = ZR[Math.min(k0 + 1, ZR.length - 1)]; fctx.globalAlpha = al; fctx.drawImage(nx, r1[0], r1[1] + FY, r1[2], r1[3]); fctx.globalAlpha = 1; }
       }
     }
     function fScroll() {
@@ -1165,7 +1186,7 @@ tailwind.config = {
     }
     function floop() {
       const d = ftarget - fcur;
-      if (Math.abs(d) > 0.01) { fcur += d * 0.25; fdraw(); }
+      if (Math.abs(d) > 0.002) { fcur += d * 0.18; fdraw(); }
       else if (fcur !== ftarget) { fcur = ftarget; fdraw(); }
       requestAnimationFrame(floop);
     }
