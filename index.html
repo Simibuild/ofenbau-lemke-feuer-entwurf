@@ -1121,22 +1121,72 @@ tailwind.config = {
       const k = Math.floor(z), u = z - k, A = ZR[k], B = ZR[Math.min(k + 1, ZR.length - 1)];
       return [A[0] + (B[0] - A[0]) * u, A[1] + (B[1] - A[1]) * u, A[2] + (B[2] - A[2]) * u, A[3] + (B[3] - A[3]) * u];
     }
-    /* geglättete Kamerabahn durch die Fahrt ins Feuer (Kling-Video zoomt ungleichmäßig) */
+    /* Fahrt ins Feuer: eine einzige gerade Kamerafahrt auf einen festen Punkt, gleichmäßiges Tempo.
+       Die Videobilder folgen der Kamera (nicht umgekehrt), dadurch kein Stocken und kein Schiefziehen. */
     const NZ = ZR.length;
-    const zsm = (arr, sig) => arr.map((_, i) => { let a = 0, ws = 0; for (let j = Math.max(0, i - 3 * sig); j <= Math.min(NZ - 1, i + 3 * sig); j++) { const g = Math.exp(-((j - i) ** 2) / (2 * sig * sig)); a += arr[j] * g; ws += g; } return a / ws; });
-    const ZLW = zsm(ZR.map(r => Math.log(r[2])), 5);
-    for (let i = 1; i < NZ; i++) ZLW[i] = Math.min(ZLW[i], ZLW[i - 1] - 1e-4);
-    const ZCX = zsm(ZR.map(r => r[0] + r[2] / 2), 5), ZCY = zsm(ZR.map(r => r[1] + r[3] / 2), 5), ZAR = zsm(ZR.map(r => r[3] / r[2]), 5);
-    const zlin = (A, z) => { const k = Math.max(0, Math.min(NZ - 2, Math.floor(z))), u = Math.max(0, Math.min(1, z - k)); return A[k] + (A[k + 1] - A[k]) * u; };
-    /* Bildposition (gebrochen), an der die geglättete Bahn die Größe exp(lw) hat */
-    function zAt(lw) {
-      if (lw >= ZLW[0]) return 0;
-      if (lw <= ZLW[NZ - 1]) return NZ - 1;
-      let lo = 0, hi = NZ - 1;
-      while (hi - lo > 1) { const m = (lo + hi) >> 1; if (ZLW[m] > lw) lo = m; else hi = m; }
-      return lo + (ZLW[lo] - lw) / (ZLW[lo] - ZLW[hi]);
+    const FM = 64; /* weicher Rand der Videobilder, der nie sichtbar sein soll */
+    const smst = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+    /* Fortschritt e(fc) 0..1 ab Bild s0: sanft anlaufen (R Bilder), dann konstant, kurz vor Schluss sanft auslaufen */
+    function fProfile(s0, R, D) {
+      const N = (FN - 1 - s0) * 4, cum = new Float32Array(N + 1);
+      for (let i = 1; i <= N; i++) { const f = s0 + (i - 0.5) / 4; cum[i] = cum[i - 1] + smst((f - s0) / R) * smst((FN - 1 - f) / D); }
+      for (let i = 0; i <= N; i++) cum[i] /= cum[N];
+      return fc => { if (fc <= s0) return 0; const x = (fc - s0) * 4; if (x >= N) return 1; const i = Math.floor(x); return cum[i] + (cum[i + 1] - cum[i]) * (x - i); };
     }
-    function zsmooth(z) { const W = Math.exp(zlin(ZLW, z)), Hh = W * zlin(ZAR, z); return [zlin(ZCX, z) - W / 2, zlin(ZCY, z) - Hh / 2, W, Hh]; }
+    let fPlan = null, fPlanKey = '';
+    function fGetPlan(asp, camDoor, FY) {
+      const key = asp.toFixed(4) + '|' + FY + '|' + camDoor.map(v => v.toFixed(1)).join(',');
+      if (fPlan && fPlanKey === key) return fPlan;
+      const inner = r => { const m = r[2] / 1440 * FM, n = r[3] / 960 * FM; return fitInside([r[0] + m, r[1] + FY + n, r[2] - 2 * m, r[3] - 2 * n], asp); };
+      const c0 = camDoor, c1 = inner(ZR[NZ - 1]);
+      const L0 = Math.log(c0[2]), L1 = Math.log(c1[2]), kk = c1[2] / c0[2];
+      /* fester Zielpunkt der Fahrt (Fixpunkt der Ähnlichkeitsabbildung Start -> Ende) */
+      const C0x = c0[0] + c0[2] / 2, C0y = c0[1] + c0[3] / 2, C1x = c1[0] + c1[2] / 2, C1y = c1[1] + c1[3] / 2;
+      const Px = (C1x - C0x * kk) / (1 - kk), Py = (C1y - C0y * kk) / (1 - kk);
+      const camAt = e => { const W = Math.exp(L0 + (L1 - L0) * e), s = W / c0[2], H = W / asp; const cx = Px + (C0x - Px) * s, cy = Py + (C0y - Py) * s; return [cx - W / 2, cy - H / 2, W, H]; };
+      /* Start so wählen, dass die Kamera beim ersten Zoombild schon im Videobild liegt.
+         Hochformat: oben und unten darf die Umgebung (Kaminsims, Boden) mit im Bild sein, nur seitlich zählt der Videorand */
+      const xOnly = asp < 0.95;
+      let prof = null;
+      for (let s0 = Math.round(FDOOR * 0.5); s0 >= 0; s0 -= 2) { prof = fProfile(s0, 50, 14); if (fInside(camAt(prof(FDOOR + 1)), ZR[0], FY, xOnly)) break; }
+      /* Zoombild je Scrollposition: das Feuer läuft gleichmäßig weiter (kein Zeitraffer nach der Tür),
+         holt die schärfsten möglichen Bilder sanft ein und bleibt immer so groß, dass kein Rand sichtbar wird */
+      const F1 = FDOOR + 1, NS = (FN - 1 - F1) * 4, KM = new Float32Array(NS + 1), KT = new Float32Array(NS + 1);
+      for (let i = 0; i <= NS; i++) { const f = F1 + i / 4; const c = camAt(prof(f)); KM[i] = Math.max(0, xOnly ? Math.max(fKmax(c, FY, false), Math.min(fKmax(c, FY, true), KYMAX)) : fKmax(c, FY, false)); }
+      /* rückwärts: nie stehen bleiben (mind. 0,6 Bilder je Schritt); vorwärts: nie rasen (höchstens 1,35) */
+      KT[NS] = KM[NS];
+      for (let i = NS - 1; i >= 0; i--) KT[i] = Math.max(0, Math.min(KM[i], KT[i + 1] - 0.6 / 4));
+      KT[0] = 0;
+      for (let i = 1; i <= NS; i++) KT[i] = Math.min(KT[i], KT[i - 1] + 1.35 / 4);
+      const SG = 24, KS = new Float32Array(NS + 1);
+      for (let i = 0; i <= NS; i++) {
+        let a = 0, ws = 0;
+        for (let j = i - 3 * SG; j <= i + 3 * SG; j++) { const g = Math.exp(-((j - i) ** 2) / (2 * SG * SG)); const jj = Math.max(0, Math.min(NS, j)); a += (j < 0 ? 1.35 * j / 4 : KT[jj]) * g; ws += g; }
+        KS[i] = Math.max(0, Math.min(KM[i], a / ws));
+      }
+      for (let i = 1; i <= NS; i++) KS[i] = Math.max(KS[i], Math.min(KS[i - 1], KM[i]));
+      const kAt = f => { const x = (f - F1) * 4; if (x <= 0) return 0; if (x >= NS) return KS[NS]; const i = Math.floor(x); return KS[i] + (KS[i + 1] - KS[i]) * (x - i); };
+      fPlanKey = key;
+      fPlan = { prof, camAt, kAt, FY };
+      return fPlan;
+    }
+    /* Zoombilder, deren Ober- und Unterkante noch im ruhigen Bereich (Sims, Boden) liegen: dort darf die Umgebung anschließen */
+    const YTOP = 90, YBOT = 880;
+    let KYMAX = 0; while (KYMAX + 1 < NZ && ZR[KYMAX + 1][1] <= YTOP && ZR[KYMAX + 1][1] + ZR[KYMAX + 1][3] >= YBOT) KYMAX++;
+    /* liegt die Kamera im Innenbereich des Zoombilds r? (xOnly: nur seitlich prüfen) */
+    function fInside(cam, r, FY, xOnly) {
+      const m = r[2] / 1440 * FM, n = r[3] / 960 * FM;
+      return cam[0] >= r[0] + m - 0.5 && cam[0] + cam[2] <= r[0] + r[2] - m + 0.5 && (xOnly || (cam[1] >= r[1] + FY + n - 0.5 && cam[1] + cam[3] <= r[1] + FY + r[3] - n + 0.5));
+    }
+    /* größtes (gebrochenes) Zoombild, das die Kamera noch enthält; -1 wenn keins */
+    function fKmax(cam, FY, xOnly) {
+      let K = -1;
+      for (let k = NZ - 1; k >= 0; k--) if (fInside(cam, ZR[k], FY, xOnly)) { K = k; break; }
+      if (K < 0 || K >= NZ - 1) return K;
+      let lo = 0, hi = 1;
+      for (let i = 0; i < 10; i++) { const m = (lo + hi) / 2; if (fInside(cam, zrect(K + m), FY, xOnly)) lo = m; else hi = m; }
+      return K + lo;
+    }
     function fdraw() {
       const fc = Math.max(0, Math.min(FN - 1, fcur));
       const i0 = Math.floor(fc), i1 = Math.min(i0 + 1, FN - 1), al = fc - i0;
@@ -1153,28 +1203,10 @@ tailwind.config = {
       /* Kamera während der Tür: ganzer Kamin mit etwas Luft, im Hochformat mit dem Bild darüber */
       const doorBox = !plateOk ? [130, 0, 1270, 960] : portrait ? [130, 180, 1270, 1700] : [130, 770, 1270, 1070];
       const camDoor = fitAround(doorBox, asp);
-      /* Innenbereich eines Videobilds (ohne weichen Rand), passend zum Bildschirm */
-      const FM = 64;
-      const inner = r => { const m = r[2] / 1440 * FM, n = r[3] / 960 * FM; return fitInside([r[0] + m, r[1] + FY + n, r[2] - 2 * m, r[3] - 2 * n], asp); };
-      const lerpCam = (A, B, u) => {
-        const cx = (A[0] + A[2] / 2) + ((B[0] + B[2] / 2) - (A[0] + A[2] / 2)) * u;
-        const cy = (A[1] + A[3] / 2) + ((B[1] + B[3] / 2) - (A[1] + A[3] / 2)) * u;
-        const W = Math.exp(Math.log(A[2]) + (Math.log(B[2]) - Math.log(A[2])) * u);
-        return [cx - W / 2, cy - W / asp / 2, W, W / asp];
-      };
-      let zu = Math.max(0, Math.min(1, (fc - (FDOOR + 1)) / (FN - FDOOR - 2)));
-      zu = 0.6 * zu + 0.4 * zu * zu * (3 - 2 * zu);
-      const zpos = zAt(ZLW[0] + (ZLW[NZ - 1] - ZLW[0]) * zu);
-      let cam;
-      if (fc <= FDOOR + 1) {
-        /* Tür: ganzer Kamin; wenn die Tür fast offen ist, gleitet die Kamera ins Videobild */
-        const s0 = FDOOR * (portrait ? 0.6 : 0.5);
-        let u = (fc - s0) / (FDOOR + 1 - s0); u = Math.max(0, Math.min(1, u)); u = u * u * (2 - u); /* läuft mit Schwung in die Fahrt ins Feuer über */
-        cam = u > 0 ? lerpCam(camDoor, inner(zsmooth(0)), u) : camDoor;
-      } else {
-        /* Fahrt ins Feuer: Kamera folgt stufenlos dem jeweiligen Videobild, nur echtes Bild sichtbar */
-        cam = inner(zsmooth(zpos));
-      }
+      const plan = fGetPlan(asp, camDoor, FY);
+      const cam = plan.camAt(plan.prof(fc));
+      /* Zoombild zur Scrollposition (vorab geplant, siehe fGetPlan) */
+      const zpos = fc > FDOOR + 1 ? Math.max(0, Math.min(NZ - 1, plan.kAt(fc))) : 0;
       const S = w / cam[2];
       fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       fctx.clearRect(0, 0, w, h);
@@ -1210,9 +1242,15 @@ tailwind.config = {
           fctx.globalAlpha = 1;
         }
       } else {
-        /* Fahrt ins Feuer: die Kamera liegt immer im Videobild, also nur die zwei Videobilder zeichnen */
+        /* Fahrt ins Feuer: meist liegt die Kamera ganz im Videobild, dann genügen die zwei Videobilder */
         const k0 = Math.min(Math.floor(zpos), NZ - 1), k1 = Math.min(k0 + 1, NZ - 1), za = zpos - k0;
         const a0 = fget(FDOOR + 1 + k0), a1 = fframes[FDOOR + 1 + k1], r0 = ZR[k0], r1 = ZR[k1];
+        if (!fInside(cam, r0, FY)) {
+          /* Sicherheitsnetz: Umgebung (Platte + offene Tür) darunter, falls die Kamera über das Videobild hinausragt */
+          const pl = !portrait && plateQOk ? plateQ : plate;
+          if (plateOk) dclip(pl, -PLATE.ex, -PLATE.et, 1440 + 2 * PLATE.ex, PLATE.h + PLATE.et + PLATE.eb);
+          const de = fget(FDOOR); if (de) dclip(de, 0, FY, 1440, 960);
+        }
         if (a0) dclip(a0, r0[0], r0[1] + FY, r0[2], r0[3]);
         if (a1 && k1 !== k0 && za > 0.001) { fctx.globalAlpha = za; dclip(a1, r1[0], r1[1] + FY, r1[2], r1[3]); fctx.globalAlpha = 1; }
       }
