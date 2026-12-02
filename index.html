@@ -37,8 +37,6 @@ tailwind.config = {
   html { scroll-behavior: smooth; scroll-padding-top: 140px; }
   body { font-family: 'Inter', system-ui, sans-serif; color: var(--ink); background: #fff; overflow-x: hidden; }
 
-  /* H1 in der Schrift des Logos */
-
   /* Scroll-Reveal */
   .reveal { opacity: 0; transform: translateY(26px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
   .reveal.in { opacity: 1; transform: none; }
@@ -924,7 +922,7 @@ tailwind.config = {
       </div>
       <label class="flex items-start gap-3 text-sm text-cream/80">
         <input id="f-dsgvo" name="datenschutz" type="checkbox" required class="mt-1 h-4 w-4 accent-brand">
-        <span>Ich habe die <a href="https://ofenbau-lemke.de/datenschutz.htm" target="_blank" rel="noopener" class="font-semibold text-brand underline">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden.</span>
+        <span>Ich habe die <a href="datenschutz.html" target="_blank" rel="noopener" class="font-semibold text-brand underline">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden.</span>
       </label>
       <button type="submit" class="w-full rounded-md bg-brand px-6 py-4 text-base font-bold text-white transition hover:-translate-y-0.5 hover:bg-brand-hover sm:w-auto">Anfrage senden</button>
       <p id="f-status" class="text-sm text-cream/80" aria-live="polite"></p>
@@ -934,7 +932,7 @@ tailwind.config = {
 
 </main>
 
-<footer class="bg-coal py-10 text-white/80">
+<footer class="bg-coal pt-10 pb-28 text-white/80 lg:pb-10">
   <div class="mx-auto flex max-w-6xl flex-col gap-6 px-4 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-6">
     <div>
       <p class="font-semibold text-white">Ofenbau Lemke</p>
@@ -942,8 +940,8 @@ tailwind.config = {
       <p>Wilhelm-Raabe-Straße 11, 04838 Eilenburg · +49 160 / 15 40 370</p>
     </div>
     <div class="flex gap-6">
-      <a href="https://ofenbau-lemke.de/impressum.htm" class="hover:text-white">Impressum</a>
-      <a href="https://ofenbau-lemke.de/datenschutz.htm" class="hover:text-white">Datenschutz</a>
+      <a href="impressum.html" class="hover:text-white">Impressum</a>
+      <a href="datenschutz.html" class="hover:text-white">Datenschutz</a>
       <a href="#top" class="hover:text-white">Nach oben</a>
     </div>
   </div>
