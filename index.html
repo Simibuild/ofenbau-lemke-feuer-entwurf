@@ -31,14 +31,13 @@ tailwind.config = {
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Berkshire+Swash&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root { --brand: #F26A1B; --accent: #FFB347; --ink: #F4E9DB; }
-  html { scroll-behavior: smooth; scroll-padding-top: 110px; }
+  html { scroll-behavior: smooth; scroll-padding-top: 140px; }
   body { font-family: 'Inter', system-ui, sans-serif; color: var(--ink); background: #fff; overflow-x: hidden; }
 
   /* H1 in der Schrift des Logos */
-  .h1-logo { font-family: 'Berkshire Swash', Georgia, serif; font-weight: 400; letter-spacing: 0; }
 
   /* Scroll-Reveal */
   .reveal { opacity: 0; transform: translateY(26px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
@@ -242,7 +241,7 @@ tailwind.config = {
   "alternateName": "Fliesenlegermeister und Ofenbauer Jörg Lemke",
   "description": "Ofenbau Lemke in Eilenburg baut und plant Kachelöfen, Kaminöfen und Schornsteinanlagen und führt Fliesenarbeiten aus, in Eilenburg, Dessau-Roßlau und Umgebung.",
   "image": "https://ofenbau-lemke.de/bilder/ofenbau/startbild.webp",
-  "logo": "https://ofenbau-lemke.de/bilder/logo/logo-neu.webp",
+  "logo": "https://ofenbau-lemke.de/bilder/logo/logo.webp",
   "telephone": "+49 160 1540370",
   "email": "ofenbau-lemke@t-online.de",
   "address": {
@@ -403,7 +402,7 @@ tailwind.config = {
 <header id="site-header" class="fixed inset-x-0 top-0 z-50 border-b border-white/5 bg-coal/85 backdrop-blur-md transition-shadow duration-300">
   <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
     <a href="#top" class="flex items-center gap-3" aria-label="Zur Startseite">
-      <img src="bilder/logo/logo-neu.webp" alt="Logo Ofenbau und Fliesen Jörg Lemke: Fliesen, Platten, Mosaik, Naturstein, Kachelöfen, Kamine" width="1200" height="832" class="h-14 w-auto rounded-md bg-coal3 p-1 sm:h-16">
+      <img src="bilder/logo/logo.webp" alt="Logo Ofenbau und Fliesen Jörg Lemke: Fliesen, Platten, Mosaik, Naturstein, Kachelöfen, Kamine" width="1536" height="1024" class="h-16 w-auto rounded-md bg-coal3 p-1 sm:h-24">
     </a>
     <nav class="hidden items-center gap-7 text-[15px] font-medium text-cream/80 lg:flex" aria-label="Hauptmenü">
       <a href="#kachelofen-kaminofen" class="hover:text-brand">Ofenbau</a>
@@ -434,11 +433,11 @@ tailwind.config = {
 <main id="top">
 
 <!-- 1. Hero -->
-<section class="hero relative isolate overflow-hidden bg-coal pt-[88px] sm:pt-24">
+<section class="hero relative isolate overflow-hidden bg-coal pt-[90px] sm:pt-[122px]">
   <div class="hero-glow" aria-hidden="true"></div>
   <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 py-8 sm:px-6 sm:py-12 lg:grid-cols-12 lg:gap-14 lg:py-20">
     <div class="lg:col-span-5">
-      <h1 class="h1-logo rise text-4xl leading-[1.12] text-white sm:text-5xl xl:text-[3.5rem]">Kachelofen und Kaminofen vom Ofenbauer in Eilenburg und Dessau-Roßlau</h1>
+      <h1 class="rise text-4xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-5xl xl:text-[3.5rem]">Kachelofen und Kaminofen vom Ofenbauer in Eilenburg und Dessau-Roßlau</h1>
       <p class="rise r2 mt-6 max-w-xl text-lg leading-relaxed text-ash">Ich plane und baue Kachelöfen, Kaminöfen und Schornsteinanlagen und gestalte Bäder mit Fliesen. Als Fliesenlegermeister und Ofenbauer berate ich Sie persönlich, auf Wunsch mit 3D-Entwurf.</p>
       <div class="rise r3 mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         <a href="tel:+491601540370" class="btn-fire">Jetzt anrufen: +49 160 / 15 40 370</a>
@@ -596,15 +595,15 @@ tailwind.config = {
       </div>
       <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <figure class="reveal  zoom-wrap overflow-hidden rounded-lg bg-coal3 shadow-md">
-          <img src="bilder/planung/kachelofen.webp" width="1400" height="933" alt="3D-Entwurf eines Kachelofens mit grüner Kachelverkleidung und Kamineinsatz im Wohnraum" loading="lazy" class="aspect-[3/2] w-full bg-black object-contain">
+          <img src="bilder/planung/kachelofen.webp" width="1536" height="1024" alt="3D-Entwurf eines Kachelofens mit grüner Kachelverkleidung, Sitzbank und Kamineinsatz unter einer Holztreppe" loading="lazy" class="aspect-[3/2] w-full bg-black object-contain">
           <figcaption class="px-4 py-3 text-sm font-semibold text-cream/80">Kachelofen mit Kamineinsatz</figcaption>
         </figure>
         <figure class="reveal d1 zoom-wrap overflow-hidden rounded-lg bg-coal3 shadow-md">
-          <img src="bilder/planung/kachelofen-sitzbank.webp" width="1400" height="933" alt="3D-Entwurf eines Kachelofens mit Sitzbank in einem Wohnzimmer" loading="lazy" class="aspect-[3/2] w-full bg-black object-contain">
+          <img src="bilder/planung/kachelofen-sitzbank.webp" width="1536" height="1024" alt="3D-Entwurf eines Kachelofens mit beigen Kacheln und Sitzbank in einem offenen Wohnzimmer" loading="lazy" class="aspect-[3/2] w-full bg-black object-contain">
           <figcaption class="px-4 py-3 text-sm font-semibold text-cream/80">Kachelofen mit Sitzbank</figcaption>
         </figure>
         <figure class="reveal d2 zoom-wrap overflow-hidden rounded-lg bg-coal3 shadow-md">
-          <img src="bilder/planung/eckkamin.webp" width="1400" height="933" alt="3D-Entwurf eines Eckkamins mit Sichtfenster und Holzfußboden" loading="lazy" class="aspect-[3/2] w-full bg-black object-contain">
+          <img src="bilder/planung/eckkamin.webp" width="1536" height="1024" alt="3D-Entwurf eines Eckkamins mit Keramikverkleidung und Holzfach im Wohnraum" loading="lazy" class="aspect-[3/2] w-full bg-black object-contain">
           <figcaption class="px-4 py-3 text-sm font-semibold text-cream/80">Eckkamin</figcaption>
         </figure>
         <figure class="reveal  zoom-wrap overflow-hidden rounded-lg bg-coal3 shadow-md">
@@ -612,11 +611,11 @@ tailwind.config = {
           <figcaption class="px-4 py-3 text-sm font-semibold text-cream/80">Panoramakamin</figcaption>
         </figure>
         <figure class="reveal d1 zoom-wrap overflow-hidden rounded-lg bg-coal3 shadow-md">
-          <img src="bilder/planung/speicherofen-1.webp" width="1400" height="933" alt="3D-Entwurf eines weißen Speicherofens mit Holzlege" loading="lazy" class="aspect-[3/2] w-full bg-black object-contain">
+          <img src="bilder/planung/speicherofen-1.webp" width="1536" height="1024" alt="3D-Entwurf eines weißen Speicherofens mit Holzregal und dunkler Steinabdeckung" loading="lazy" class="aspect-[3/2] w-full bg-black object-contain">
           <figcaption class="px-4 py-3 text-sm font-semibold text-cream/80">Speicherofen mit Holzlege</figcaption>
         </figure>
         <figure class="reveal d2 zoom-wrap overflow-hidden rounded-lg bg-coal3 shadow-md">
-          <img src="bilder/planung/speicherofen-2.webp" width="1024" height="1024" alt="3D-Entwurf eines weißen Speicherofens mit dunkler Abdeckplatte" loading="lazy" class="aspect-[3/2] w-full bg-black object-contain">
+          <img src="bilder/planung/speicherofen-2.webp" width="1254" height="1254" alt="3D-Entwurf eines weißen Speicherofens mit Kamineinsatz und dunkler Steinabdeckung, Frontansicht" loading="lazy" class="aspect-[3/2] w-full bg-black object-contain">
           <figcaption class="px-4 py-3 text-sm font-semibold text-cream/80">Speicherofen</figcaption>
         </figure>
       </div>
