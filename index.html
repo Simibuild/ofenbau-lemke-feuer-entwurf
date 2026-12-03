@@ -1562,7 +1562,13 @@ tailwind.config = {
     btn.querySelector('.crk-off').classList.toggle('hidden', on);
   }
   btn.addEventListener('click', async () => {
-    if (!ac) setup();
+    // iPhone: Ton auch bei Stummschalter wie ein Video abspielen (sonst bleibt Web Audio stumm)
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+    if (!ac) {
+      setup();
+      // iPhone/iPad: Audio im selben Klick mit einem stillen Ton freischalten
+      const u = ac.createBufferSource(); u.buffer = ac.createBuffer(1, 1, 22050); u.connect(ac.destination); u.start(0);
+    }
     on = !on;
     const t = ac.currentTime;
     master.gain.cancelScheduledValues(t);
@@ -1571,7 +1577,7 @@ tailwind.config = {
       await ac.resume();
       nextT = ac.currentTime + 0.05;
       schedule(); timer = setInterval(schedule, 150);
-      master.gain.linearRampToValueAtTime(0.35, ac.currentTime + 1.2);
+      master.gain.linearRampToValueAtTime(window.matchMedia('(pointer: coarse)').matches ? 0.8 : 0.4, ac.currentTime + 1.2);
     } else {
       master.gain.linearRampToValueAtTime(0, t + 0.6);
       clearInterval(timer); timer = null;
