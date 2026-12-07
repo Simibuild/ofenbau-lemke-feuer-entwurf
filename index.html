@@ -664,21 +664,6 @@ tailwind.config = {
   </div>
 </section>
 
-<!-- 6. CTA-Block -->
-<section class="cta-fire relative isolate overflow-hidden py-24 text-white sm:py-32">
-  <div class="cta-bg" aria-hidden="true"></div>
-  <div class="mx-auto flex max-w-6xl flex-col items-center gap-8 px-4 text-center sm:px-6 lg:flex-row lg:justify-between lg:text-left">
-    <div class="reveal max-w-2xl">
-      <h2 class="text-3xl font-extrabold tracking-tight sm:text-5xl">Ihr Vorhaben am Telefon besprechen</h2>
-      <p class="mt-5 text-lg text-white/90">Sagen Sie mir, was Sie vorhaben. Im Gespräch kläre ich mit Ihnen, was möglich ist und wie der nächste Schritt aussieht.</p>
-    </div>
-    <div class="reveal d1 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
-      <a href="tel:+491601540370" class="btn-fire">Jetzt anrufen</a>
-      <a href="#kontakt" class="btn-ghost">Anfrage senden</a>
-    </div>
-  </div>
-</section>
-
 <!-- 8. Referenzen -->
 <section id="referenzen" class="sec sec-alt bg-coal2 py-20 sm:py-28">
   <div class="mx-auto max-w-6xl px-4 sm:px-6">
@@ -954,7 +939,7 @@ tailwind.config = {
 
 </main>
 
-<footer class="bg-coal pt-10 pb-44 text-white/80 lg:pb-24">
+<footer class="bg-coal pt-10 pb-24 text-white/80">
   <div class="mx-auto flex max-w-6xl flex-col gap-6 px-4 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-6">
     <div>
       <p class="font-semibold text-white">Ofenbau Lemke</p>
@@ -977,9 +962,6 @@ tailwind.config = {
   <button id="lb-next" type="button" aria-label="Nächstes Bild">&#8250;</button>
   <p id="lb-count" aria-live="polite"></p>
 </div>
-
-<!-- Mobile Schnellaktion -->
-<a href="tel:+491601540370" class="fixed bottom-4 left-4 right-4 z-40 flex items-center justify-center rounded-md bg-brand py-4 text-base font-bold text-white shadow-2xl lg:hidden" aria-label="Jetzt anrufen">Jetzt anrufen: +49 160 / 15 40 370</a>
 
 <script>
 (function () {
@@ -1504,7 +1486,7 @@ tailwind.config = {
 </script>
 
 <!-- Kaminknistern: nur auf Klick (Browser erlauben keinen Ton ohne Klick), im Browser erzeugt, keine Audiodatei -->
-<button id="crackle" type="button" aria-pressed="false" aria-label="Kaminknistern einschalten" class="fixed bottom-[5.5rem] right-4 z-40 flex items-center gap-2 rounded-full border border-brand/60 bg-coal/90 px-4 py-3 text-sm font-semibold text-cream shadow-2xl backdrop-blur-md transition hover:border-brand hover:text-white lg:bottom-6 lg:right-6">
+<button id="crackle" type="button" aria-pressed="false" aria-label="Kaminknistern einschalten" class="fixed bottom-4 right-4 z-40 flex items-center gap-2 rounded-full border border-brand/60 bg-coal/90 px-4 py-3 text-sm font-semibold text-cream shadow-2xl backdrop-blur-md transition hover:border-brand hover:text-white lg:bottom-6 lg:right-6">
   <svg class="crk-off h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="m23 9-6 6"/><path d="m17 9 6 6"/></svg>
   <svg class="crk-on hidden h-5 w-5 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
   <span class="crk-label">Kaminknistern</span>
