@@ -117,6 +117,7 @@ tailwind.config = {
   /* Hero */
   .hero-img { transform: scale(1.08); transition: transform 2.6s ease-out; }
   .loaded .hero-img { transform: scale(1); }
+  .loaded .hero-frame:hover .hero-img { transform: scale(1.06); transition-duration: 1.1s; }
 
   /* Laufband */
   @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
@@ -437,8 +438,7 @@ tailwind.config = {
     <div class="lg:col-span-5">
       <h1 class="rise text-2xl font-extrabold leading-[1.15] tracking-tight text-white sm:text-3xl xl:text-4xl">Kachelöfen, Kamine, Schornsteine und Fliesen in Eilenburg und Dessau</h1>
       <p class="rise r2 mt-6 max-w-xl text-lg leading-relaxed text-ash">Ich plane und baue Kachelöfen, Kaminöfen und Schornsteinanlagen und gestalte Bäder mit Fliesen. Als Fliesenlegermeister und Ofenbauer berate ich Sie persönlich, auf Wunsch mit 3D-Entwurf.</p>
-      <div class="rise r3 mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-        <a href="tel:+491601540370" class="btn-fire">Jetzt anrufen: +49 160 / 15 40 370</a>
+      <div class="rise r3 mt-9 flex flex-col gap-3 lg:hidden">
         <a href="#kontakt" class="btn-ghost">Anfrage senden</a>
       </div>
     </div>
