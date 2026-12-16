@@ -442,7 +442,7 @@
       <p class="mt-1 text-sm text-ash">Sterne bei Google</p>
     </div>
     <div class="reveal d1">
-      <p class="text-4xl font-extrabold text-brand"><span data-count="10" data-decimals="0">10</span></p>
+      <p class="text-4xl font-extrabold text-brand"><span data-count="11" data-decimals="0">11</span></p>
       <p class="mt-1 text-sm text-ash">Google-Rezensionen</p>
     </div>
     <div class="reveal d2">
@@ -807,7 +807,7 @@
         <span class="text-4xl font-extrabold text-brand">4,6</span>
         <div>
           <p class="text-amber-500" aria-label="4,6 von 5 Sternen">★★★★★</p>
-          <p class="text-sm text-ash">aus 10 Rezensionen bei Google</p>
+          <p class="text-sm text-ash">aus 11 Rezensionen bei Google</p>
         </div>
       </div>
     </div>
@@ -882,7 +882,7 @@
       </div>
     </div>
 
-    <form id="anfrage" class="reveal d1 space-y-5 rounded-xl bg-coal3 p-6 shadow-lg sm:p-8 lg:col-span-3" novalidate>
+    <form id="anfrage" action="anfrage.php" method="post" class="reveal d1 relative space-y-5 rounded-xl bg-coal3 p-6 shadow-lg sm:p-8 lg:col-span-3" novalidate>
       <div class="grid gap-5 sm:grid-cols-2">
         <div>
           <label for="f-name" class="mb-1.5 block text-sm font-semibold">Name *</label>
@@ -894,8 +894,8 @@
         </div>
       </div>
       <div>
-        <label for="f-mail" class="mb-1.5 block text-sm font-semibold">E-Mail</label>
-        <input id="f-mail" name="email" type="email" autocomplete="email" class="w-full rounded-md border border-white/15 px-4 py-3 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30">
+        <label for="f-mail" class="mb-1.5 block text-sm font-semibold">E-Mail *</label>
+        <input id="f-mail" name="email" type="email" autocomplete="email" required class="w-full rounded-md border border-white/15 px-4 py-3 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30">
       </div>
       <div>
         <label for="f-leistung" class="mb-1.5 block text-sm font-semibold">Ihr Anliegen</label>
@@ -915,6 +915,11 @@
         <input id="f-dsgvo" name="datenschutz" type="checkbox" required class="mt-1 h-4 w-4 accent-brand">
         <span>Ich habe die <a href="datenschutz.html" target="_blank" rel="noopener" class="font-semibold text-brand underline">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben zur Bearbeitung meiner Anfrage verwendet werden.</span>
       </label>
+      <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden">
+        <label for="f-website">Webseite</label>
+        <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <input type="hidden" name="t" id="f-t" value="">
       <button type="submit" class="w-full rounded-md bg-brand px-6 py-4 text-base font-bold text-white transition hover:-translate-y-0.5 hover:bg-brand-hover sm:w-auto">Anfrage senden</button>
       <p id="f-status" class="text-sm text-cream/80" aria-live="polite"></p>
     </form>
@@ -1383,27 +1388,58 @@
     menuBtn.setAttribute('aria-expanded', 'false');
   }));
 
-  /* Anfrageformular: öffnet das E-Mail-Programm, keine Erfolgsmeldung ohne Versand */
+  /* Anfrageformular: sendet direkt über anfrage.php (Hetzner), ohne PHP (z. B. Entwurf) Rückfall auf das E-Mail-Programm */
   const form = $('#anfrage');
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const status = $('#f-status');
-    const data = new FormData(form);
-    if (!data.get('name') || !data.get('telefon') || !data.get('datenschutz')) {
-      status.textContent = 'Bitte füllen Sie Name, Telefon und das Datenschutz-Feld aus.';
-      status.className = 'text-sm font-semibold text-brand';
-      return;
-    }
+  const tField = $('#f-t');
+  if (tField) tField.value = Date.now();
+  const btn = form.querySelector('button[type=submit]');
+  const btnText = btn.textContent;
+  const mailtoFallback = (data, status) => {
     const subject = 'Anfrage über die Webseite: ' + data.get('leistung');
     const body = 'Name: ' + data.get('name') + '\n' +
       'Telefon: ' + data.get('telefon') + '\n' +
-      'E-Mail: ' + (data.get('email') || '-') + '\n' +
+      'E-Mail: ' + data.get('email') + '\n' +
       'Anliegen: ' + data.get('leistung') + '\n\n' +
       (data.get('nachricht') || '');
     window.location.href = 'mailto:ofenbau-lemke@t-online.de?subject=' + encodeURIComponent(subject) +
       '&body=' + encodeURIComponent(body);
     status.className = 'text-sm text-cream/80';
     status.textContent = 'Ihr E-Mail-Programm öffnet sich mit Ihrer Anfrage. Falls nicht, schreiben Sie an ofenbau-lemke@t-online.de oder rufen Sie an.';
+  };
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const status = $('#f-status');
+    const data = new FormData(form);
+    if (!data.get('name') || !data.get('telefon') || !data.get('email') || !data.get('datenschutz')) {
+      status.textContent = 'Bitte füllen Sie Name, Telefon, E-Mail und das Datenschutz-Feld aus.';
+      status.className = 'text-sm font-semibold text-brand';
+      return;
+    }
+    if (!$('#f-mail').checkValidity()) {
+      status.textContent = 'Bitte geben Sie eine gültige E-Mail-Adresse ein.';
+      status.className = 'text-sm font-semibold text-brand';
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'Wird gesendet …';
+    status.className = 'text-sm text-cream/80';
+    status.textContent = '';
+    let res = null;
+    try {
+      const r = await fetch(form.action, { method: 'POST', body: data, headers: { 'Accept': 'application/json' } });
+      res = await r.json();
+    } catch (err) { res = null; }
+    btn.disabled = false;
+    btn.textContent = btnText;
+    if (!res) { mailtoFallback(data, status); return; }
+    status.textContent = res.text;
+    if (res.ok) {
+      status.className = 'text-base font-semibold text-brand';
+      form.reset();
+      if (tField) tField.value = Date.now();
+    } else {
+      status.className = 'text-sm font-semibold text-brand';
+    }
   });
 })();
 </script>
